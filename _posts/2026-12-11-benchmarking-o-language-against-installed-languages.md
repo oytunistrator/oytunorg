@@ -7,15 +7,15 @@ comments: true
 toc: true
 ---
 
-I compared a small recursive Fibonacci program across the language runtimes installed on my workstation, then measured the current O Language executable separately with both a direct source run and its built-in benchmark command. With the current O Language binary, `olang run` measured a 178.781 ms median for `fib(28)` across seven fresh processes. The built-in benchmark separated interpreter, compiler, VM, and native engines. The user's latest native average was 1.167 ms after 58.944 ms of excluded preparation; my repeat averaged 2.364 ms after 82.298 ms of preparation. These figures answer different questions, so I report each timing boundary explicitly.
+I compared a small recursive Fibonacci program across the language runtimes installed on my workstation, then measured the current O Language executable separately with both a direct source run and its built-in benchmark command. With the current O Language binary, `olang run` measured a 178.781 ms median for `fib(28)` across seven fresh processes. The built-in benchmark separated interpreter, compiler, VM, and native engines. In one benchmark round, the native average was 1.167 ms after 58.944 ms of excluded preparation; an independent repeat averaged 2.364 ms after 82.298 ms of preparation. These figures answer different questions, so I report each timing boundary explicitly.
 
 That is a large gap, and it deserves a precise explanation. This is one deliberately small benchmark, not a universal ranking of languages. It measures naive recursive function calls in a fresh process. It does not measure web requests, database access, compilation time, or how these languages behave on a real application.
 
 ## The machine and the language set
 
-I ran the benchmark on an x86_64 Arch Linux workstation with a 13th Gen Intel Core i5-13420H and 12 online logical CPUs. For the O Language measurements below, I used the current checkout executable (`/home/ted/Workspace/olanguage/olang/olang`), not the older system release. I ran the benchmark on a temporary copy of the exact `fib.ola` source under `/tmp`; the source checkout was not modified.
+I ran the benchmark on an x86_64 Arch Linux workstation with a 13th Gen Intel Core i5-13420H and 12 online logical CPUs. For the O Language measurements below, I used the updated O Language executable rather than the older system release.
 
-O Language was updated while these measurements were in progress. Results from the older release were superseded and are not mixed into this table. The figures below use the updated checkout binary. Since the binary and benchmark paths changed between rounds, this is an updated benchmark, not a controlled before-and-after performance claim.
+O Language was updated while these measurements were in progress. Results from the older release were superseded and are not mixed into this table. The figures below use the updated binary. Since the executable and measurement setup changed between rounds, this is an updated benchmark, not a controlled before-and-after performance claim.
 
 The other tools reported Python 3.14.10, Go 1.27.5, GCC/G++ 16.2.1, Ruby 3.3.8, PHP 8.5.13, Node.js 26.15.0, Rust 1.100.1, OpenJDK 27.0.1, Perl 5.44.0, Lua 5.5.1, and R 4.6.2. The C# program used Microsoft C# compiler 3.9.0-6.21124.20 and Mono 6.12.
 
@@ -183,36 +183,36 @@ Every language program printed the expected result. The current O Language `run`
 
 ### O Language interpreter, compiler, VM, and native engine
 
-I ran the current executable with the sample through `run`, the built-in all-engine benchmark, and `compile`. The benchmark performs one warm-up and ten measured iterations per engine:
+I ran the current executable with the Fibonacci sample through `run`, the built-in all-engine benchmark, and `compile`. The benchmark performs one warm-up and ten measured iterations per engine:
 
 ```sh
-./olang run ../o-language-learning/samples/fib.ola
-time ./olang bench --engine all --count 10 --warmup 1 ../o-language-learning/samples/fib.ola
-time ./olang compile ../o-language-learning/samples/fib.ola
+olang run fib.ola
+olang bench --engine all --count 10 --warmup 1 fib.ola
+olang compile fib.ola
 ```
 
-I repeated these commands with `/home/ted/Workspace/olanguage/olang/olang` against an identical `fib.ola` copy in `/tmp`. `run` returned `317811` in 194.728 ms in one repeat; seven fresh processes had a 178.781 ms median and a 157.727 to 203.895 ms range. The user's separate direct run took 191.97 ms.
+In an independent repeat, `run` returned `317811` in 194.728 ms; seven fresh processes had a 178.781 ms median and a 157.727 to 203.895 ms range. A separate recorded direct run took 191.97 ms.
 
 | Engine | Run | Average | Median | P95 | Min to max | Total for 10 runs | Preparation excluded |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Interpreter | User's latest | 139.442 ms | 137.767 ms | 158.017 ms | 126.228 to 158.017 ms | 1.394 s | n/a |
+| Interpreter | Round A | 139.442 ms | 137.767 ms | 158.017 ms | 126.228 to 158.017 ms | 1.394 s | n/a |
 | Interpreter | Repeat | 151.763 ms | 150.111 ms | 176.366 ms | 137.417 to 176.366 ms | 1.518 s | n/a |
-| Compiler | User's latest | 13.208 µs | 12.749 µs | 18.449 µs | 11.128 to 18.449 µs | 132.085 µs | n/a |
+| Compiler | Round A | 13.208 µs | 12.749 µs | 18.449 µs | 11.128 to 18.449 µs | 132.085 µs | n/a |
 | Compiler | Repeat | 15.928 µs | 14.665 µs | 21.105 µs | 11.342 to 21.105 µs | 159.288 µs | n/a |
-| VM | User's latest | 90.906 ms | 88.610 ms | 103.835 ms | 83.001 to 103.835 ms | 909.063 ms | 11.907 µs |
+| VM | Round A | 90.906 ms | 88.610 ms | 103.835 ms | 83.001 to 103.835 ms | 909.063 ms | 11.907 µs |
 | VM | Repeat | 107.677 ms | 105.525 ms | 128.517 ms | 97.731 to 128.517 ms | 1.077 s | 14.222 µs |
-| Native | User's latest | 1.167 ms | 1.225 ms | 1.471 ms | 0.781 to 1.471 ms | 11.667 ms | 58.944 ms |
+| Native | Round A | 1.167 ms | 1.225 ms | 1.471 ms | 0.781 to 1.471 ms | 11.667 ms | 58.944 ms |
 | Native | Repeat | 2.364 ms | 2.545 ms | 2.941 ms | 1.674 to 2.941 ms | 23.643 ms | 82.298 ms |
 
-`Total` is the sum of ten measured iterations for one engine, not a single program runtime. The full all-engine command took 2.63 seconds wall time in the user's run and 2.964 seconds in my repeat, including warm-up and engine setup. The native engine's preparation is excluded from its per-run average, so that average is not the time to compile and run from scratch. Running the compiled artifact separately seven times produced a 2.448 ms median (2.131 to 2.845 ms). The separate `compile` command took 102.76 ms in the user's run and 76.935 ms in my repeat.
+`Total` is the sum of ten measured iterations for one engine, not a single program runtime. The full all-engine command took 2.63 seconds wall time in Round A and 2.964 seconds in the repeat, including warm-up and engine setup. The native engine's preparation is excluded from its per-run average, so that average is not the time to compile and run from scratch. Running the compiled artifact separately seven times produced a 2.448 ms median (2.131 to 2.845 ms). The separate `compile` command took 102.76 ms in Round A and 76.935 ms in the repeat.
 
 ![Logarithmic chart of O Language run, interpreter, compiler, VM, and native timings, with native preparation shown separately.](/assets/img/olang-fib28-benchmark.svg)
 
-_Figure 2: The `run` bar is the median of seven fresh processes. Engine bars show the latest user result and my repeat. Native preparation is shown separately because it is excluded from the engine average. The compiler and VM are separate measurements._
+_Figure 2: The `run` bar is the median of seven fresh processes. Engine bars show Round A and its repeat. Native preparation is shown separately because it is excluded from the engine average. The compiler and VM are separate measurements._
 
 ## A small API benchmark with olf
 
-Fibonacci isolates repeated function calls. I also measured the O Language web starter, `olf`, because request handling has different costs. The benchmark used a temporary copy of the framework and the current checkout executable. I added a small health route to that copy; the framework repository itself was left unchanged. The application listened on loopback port 18323.
+Fibonacci isolates repeated function calls. I also measured the O Language web starter, `olf`, because request handling has different costs. The benchmark used the current O Language executable and a small health route in the starter application, which listened on a loopback port.
 
 The existing `hello` controller returns JSON, and the added health handler is intentionally minimal:
 
