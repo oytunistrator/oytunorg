@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1150" viewBox="0 0 1040 1150" role="img" aria-label="Logarithmic Fibonacci 28 process timing chart for fourteen language runtimes with optimizations disabled">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1150" viewBox="0 0 1040 1150" role="img" aria-label="Logarithmic Fibonacci 28 timing chart for fourteen language runtimes, compiler optimizations disabled where possible">
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="265" y="38" font-family="sans-serif" font-size="23" font-weight="700" fill="#172b4d">Fibonacci(28): fresh-process wall time</text>
-<text x="265" y="68" font-family="sans-serif" font-size="14" fill="#526273">Seven-run medians after one warm-up. Compiler optimizations disabled where possible.</text>
+<text x="265" y="68" font-family="sans-serif" font-size="14" fill="#526273">Seven-run medians after one warm-up. Optimizations disabled where possible.</text>
 <line x1="265.00" y1="116" x2="265.00" y2="1105" stroke="#d9e2ec"/>
 <text x="265.00" y="1130" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#526273">0.1 ms</text>
 <line x1="397.50" y1="116" x2="397.50" y2="1105" stroke="#d9e2ec"/>
@@ -48,11 +48,11 @@
 <text x="251" y="878" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Perl</text>
 <rect x="265" y="859" width="396.02" height="27" rx="4" fill="#2563eb"/>
 <text x="669.02" y="878" font-family="sans-serif" font-size="13" fill="#243b53">97.467 ms</text>
-<text x="251" y="944" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">R</text>
-<rect x="265" y="925" width="467.41" height="27" rx="4" fill="#2563eb"/>
-<text x="740.41" y="944" font-family="sans-serif" font-size="13" fill="#243b53">336.999 ms</text>
-<text x="251" y="1010" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">O Language</text>
-<rect x="265" y="991" width="505.77" height="27" rx="4" fill="#d97706"/>
-<text x="778.77" y="1010" font-family="sans-serif" font-size="13" fill="#243b53">656.316 ms</text>
+<text x="251" y="944" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">O Language, run</text>
+<rect x="265" y="925" width="430.93" height="27" rx="4" fill="#d97706"/>
+<text x="703.93" y="944" font-family="sans-serif" font-size="13" fill="#243b53">178.781 ms</text>
+<text x="251" y="1010" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">R</text>
+<rect x="265" y="991" width="467.41" height="27" rx="4" fill="#2563eb"/>
+<text x="740.41" y="1010" font-family="sans-serif" font-size="13" fill="#243b53">336.999 ms</text>
 <text x="265" y="1130" font-family="sans-serif" font-size="12" fill="#526273">Compilation excluded from timed runs. Fresh-process startup included. Logarithmic scale.</text>
 </svg>
