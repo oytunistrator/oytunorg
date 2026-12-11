@@ -7,23 +7,23 @@ comments: true
 toc: true
 ---
 
-One short program produced the same answer in fourteen language runtimes on my workstation. The best median was 1.230 milliseconds. Running the same work through O Language's source runner took a median of 1.018 seconds.
+I compared a small recursive Fibonacci program across the language runtimes installed on my workstation, then measured the current O Language executable separately with both a direct source run and its built-in benchmark command. A fresh-process run of `fib(28)` measured a 671.518 ms median across seven launches. In the latest `bench --engine all` pair, interpreter averages were 599.691 and 614.198 ms per measured run, while VM averages were about 118 ms. The `Total` fields are sums across ten measured runs, not the time for one O Language run.
 
 That is a large gap, and it deserves a precise explanation. This is one deliberately small benchmark, not a universal ranking of languages. It measures naive recursive function calls in a fresh process. It does not measure web requests, database access, compilation time, or how these languages behave on a real application.
 
 ## The machine and the language set
 
-I ran the benchmark on an x86_64 Arch Linux workstation with a 13th Gen Intel Core i5-13420H and 12 online logical CPUs. The installed O Language executable reports version `20260825.898_eb2301c`.
+I ran the benchmark on an x86_64 Arch Linux workstation with a 13th Gen Intel Core i5-13420H and 12 online logical CPUs. For the O Language measurements below, I used the current checkout executable (`/home/ted/Workspace/olanguage/olang/olang`), not the older system release. I ran the benchmark on a temporary copy of the exact `fib.ola` source under `/tmp`; the source checkout was not modified.
 
 The other tools reported Python 3.14.10, Go 1.27.5, GCC/G++ 16.2.1, Ruby 3.3.8, PHP 8.5.13, Node.js 26.15.0, Rust 1.100.1, OpenJDK 27.0.1, Perl 5.44.0, Lua 5.5.1, and R 4.6.2. The C# program used Microsoft C# compiler 3.9.0-6.21124.20 and Mono 6.12.
 
 I compared O Language with every general-purpose language runtime from the requested list that I could invoke in `PATH`: Python, Go, C, C++, Ruby, and PHP. I extended that list with JavaScript through Node.js, Rust, Java, C# through Mono, Perl, Lua, and R. The machine also has GHC, but its installed Haskell `base` package is missing `Prelude`, so a Haskell program could not be compiled and I left it out of the timing table.
 
-The O Language source checkout identifies the measured version with commit `eb2301c`. Recent work in that repository has focused on the web project workflow: a web CLI, command progress and debug output, typed route scaffolding, and centralized project loading. Those changes make the project more useful to build with, but they are separate from the arithmetic runtime measured here.
+Recent O Language project work has also covered the web development workflow: a web CLI, command progress and debug output, typed route scaffolding, and centralized project loading. Those features make it easier to build and operate O Language web projects, but they are separate from the arithmetic runtime measured here.
 
 ## The benchmark
 
-Each program calculates the same naive recursive Fibonacci value, `fib(28)`, and prints `317811`. The recurrence is intentionally simple and makes a large number of function calls: `fib(28)` expands to 1,028,457 calls, including the base cases. It gives us one identical piece of work and a useful look at function-call overhead.
+Each cross-language program calculates naive recursive Fibonacci, `fib(28)`, and prints `317811`. The recurrence expands to 1,028,457 calls, including base cases. It is a deliberately narrow way to expose function-call overhead, not a general performance score.
 
 Here is the O Language version. `def` binds the function, `fn` introduces its parameters, and `itostr` converts the integer result because `output` expects text.
 
@@ -151,45 +151,111 @@ class MainClass {
 
 ## Results
 
-I built C and C++ with GCC `-O2`, Go with `GO111MODULE=off go build`, Rust with `rustc -O`, and C# with `csc -optimize+`. I compiled Java to a class file once. Compilation is not included in the figures. Every timed sample launched a fresh process, so interpreter or virtual machine startup is included. I used Python's `perf_counter_ns` around each process launch, ran one untimed output check, then made seven timed runs per language in shuffled order. The table reports the median and the observed range.
+I built C and C++ with GCC `-O2`, Go with `GO111MODULE=off go build`, Rust with `rustc -O`, and C# with `csc -optimize+`. I compiled Java to a class file once. Compilation is excluded. For the cross-language samples, each timed run launched a fresh process; interpreter or virtual machine startup is included. I used `perf_counter_ns`, checked the output, warmed up the current O Language binary once, then measured seven fresh-process runs. The values below are medians and observed ranges. The O Language row uses the same seven-run method as the other languages.
 
-![Logarithmic chart of median Fibonacci(28) process times across fourteen language runtimes](/assets/img/olang-benchmark-fib28.svg)
+![Logarithmic chart of Fibonacci(28) process times across installed language runtimes. O Language and the other runtimes are shown as seven-run medians.](/assets/img/olang-benchmark-fib28.svg)
 
-_Figure 1: Median wall time for each fresh process. The horizontal axis is logarithmic; compilation time is excluded._
+_Figure 1: Wall time for a fresh process. The horizontal axis is logarithmic; compilation is excluded. Every bar is a seven-run median; O Language was launched directly from its `.ola` source._
 
 | Language | Median | Range |
 | --- | ---: | ---: |
-| C | 1.230 ms | 1.104 to 1.996 ms |
-| Rust | 2.345 ms | 1.790 to 2.574 ms |
-| C++ | 2.573 ms | 1.835 to 2.799 ms |
-| Go | 2.882 ms | 2.760 to 4.123 ms |
-| Lua | 20.743 ms | 17.604 to 23.899 ms |
-| Java | 25.299 ms | 16.840 to 33.467 ms |
-| C# | 26.727 ms | 22.637 to 30.075 ms |
-| Node.js | 30.212 ms | 28.753 to 35.474 ms |
-| Python | 37.603 ms | 36.559 to 46.274 ms |
-| PHP | 42.366 ms | 40.430 to 47.147 ms |
-| Ruby | 62.176 ms | 59.097 to 71.093 ms |
-| Perl | 97.892 ms | 91.605 to 104.375 ms |
-| R | 318.018 ms | 307.859 to 327.230 ms |
-| O Language | 1,017.979 ms | 924.667 to 1,154.208 ms |
+| C | 1.621 ms | 1.287 to 1.714 ms |
+| Rust | 2.386 ms | 1.858 to 2.540 ms |
+| C++ | 2.654 ms | 2.071 to 3.423 ms |
+| Go | 3.419 ms | 2.947 to 5.900 ms |
+| Java | 20.664 ms | 17.552 to 32.690 ms |
+| Lua | 23.669 ms | 18.572 to 27.236 ms |
+| C# | 27.705 ms | 23.700 to 32.219 ms |
+| Node.js | 32.869 ms | 25.893 to 45.511 ms |
+| Python | 43.084 ms | 37.833 to 47.536 ms |
+| PHP | 45.599 ms | 42.815 to 49.719 ms |
+| Ruby | 65.259 ms | 59.953 to 73.034 ms |
+| Perl | 96.755 ms | 93.005 to 103.275 ms |
+| R | 321.078 ms | 310.829 to 339.829 ms |
+| O Language, direct source run | 671.518 ms | 567.118 to 830.646 ms |
 
-All fourteen programs returned the expected value. In this run, O Language source execution took about 828 times as long as the C binary. Against Python, the ratio was about 27 times. Those ratios describe this recursive workload on this machine, not the overall performance of either language.
+Every language program printed the expected result. The O Language direct-run sample had a 671.518 ms median across seven fresh launches (567.118 to 830.646 ms). Two additional one-off direct runs measured 731.80 ms and 762.270 ms, within the same observed range.
 
-At the low end, the differences between C, Rust, C++, and Go are only a few milliseconds. Process launch and scheduling noise matter at that scale, so the exact ordering is less interesting than the size of the gap between compiled native runs and this interpreted recursive workload. Java's per-process JVM startup is part of its number. O Language's `run` path parses and evaluates the `.ola` source; this benchmark does not use O Language's separate bytecode or ELF compilation paths.
+### O Language interpreter, compiler, and VM
+
+I used the built-in benchmark's all-engine mode to separate interpreter, bytecode compilation, and VM execution. Parsing is excluded. The command runs one warm-up and ten measured iterations per engine:
+
+```sh
+./olang bench --engine all --count 10 --warmup 1 ../o-language-learning/samples/fib.ola
+```
+
+The table compares the latest `--engine all` run supplied for the project sample with my repeat using the current binary and identical source in `/tmp`. `Average` is the mean for one measured iteration. `Total` is the sum of ten iterations for that engine, not the duration of one O Language program run.
+
+| Engine | Project sample average | Repeat average | Project sample total | Repeat total |
+| --- | ---: | ---: | ---: | ---: |
+| Interpreter | 599.691 ms | 614.198 ms | 5.997 s | 6.142 s |
+| Compiler | 31.125 µs | 19.876 µs | 311.254 µs | 198.761 µs |
+| VM | 117.731 ms | 118.076 ms | 1.177 s | 1.181 s |
+
+Across the four `--engine all` invocations available for this article, interpreter averages ranged from 599.691 to 663.361 ms, compiler averages from 16.505 to 38.715 µs, and VM averages from 117.731 to 123.329 ms. The compiler and VM are separate stages: the compiler row is compilation time only, and the VM row is bytecode execution. The direct `.ola` launch includes parsing and process startup.
+
+The latest project-sample command took 8.09 seconds wall-clock time according to `fish time`; my repeat took 7.907 seconds measured around the full process. Those timings include the warm-up and all three engine benchmarks. The internal `Total` rows instead sum only the ten measured iterations for each engine.
+
+![Logarithmic chart of O Language direct process median and per-run averages for interpreter, compiler, and VM benchmarks.](/assets/img/olang-fib28-benchmark.svg)
+
+_Figure 2: Direct source launch is the median of seven fresh processes. Engine bars span the latest project run and my repeat. The compiler measurement is compilation alone; VM is bytecode execution. Parsing is excluded from engine benchmarks._
+
+## A small API benchmark with olf
+
+Fibonacci isolates repeated function calls. I also measured the O Language web starter, `olf`, because request handling has different costs. The benchmark used a temporary copy of the framework and the current checkout executable. I added a small health route to that copy; the framework repository itself was left unchanged. The application listened on loopback port 18321.
+
+The existing `hello` controller returns JSON, and the added health handler is intentionally minimal:
+
+```olang
+def hello = fn(name){
+  return json({"message": ("Hello, "+name+"!")})
+}
+
+def health = fn(){
+  return json({"status": "ok"})
+}
+```
+
+The route configuration follows olf's `type` and `response` convention:
+
+```olang
+"/api/health": {
+  "type": "GET",
+  "response": health
+},
+"/hello/:name": {
+  "type": "GET",
+  "response": hello
+}
+```
+
+I sent 20 warm-up requests, then 500 sequential HTTP/1.1 requests per route over a persistent connection. Each response was checked for status 200 and the expected JSON body. These are single-client loopback latencies, not concurrent capacity or production network measurements. Server startup is excluded.
+
+![Loopback HTTP API latency chart showing p50 and p95 for the olf health and hello routes.](/assets/img/olf-api-benchmark.svg)
+
+_Figure 3: Sequential loopback latency for two small JSON responses. The chart shows p50 and p95, not concurrent server capacity._
+
+| Route | Response | p50 | p95 | Sequential rate |
+| --- | --- | ---: | ---: | ---: |
+| `GET /api/health` | `{"status":"ok"}` (15 B) | 0.069 ms | 0.219 ms | 10,614 req/s |
+| `GET /hello/Oytun` | `{"message":"Hello, Oytun!"}` (27 B) | 0.185 ms | 0.592 ms | 3,858 req/s |
+
+The numbers show that the sample framework can serve these tiny handlers quickly on loopback. They do not show how it behaves under concurrency, with a database, or across a real network. The request rate is calculated from this sequential client run and should not be read as a server capacity claim.
 
 ## What the syntax and numbers tell me
 
 The syntax differences are easy to see in the implementations. Python uses indentation and `def`; Go, C, C++, Java, and C# use brace-delimited blocks with explicit types to varying degrees; Ruby closes the function with `end`; PHP marks variables with `$`; R assigns the function with `<-`; Lua uses `local function`; Perl declares a `sub`; and Rust puts types in the function signature. O Language uses `def` and `fn`, and explicitly converts the numeric result before sending it to `output`.
 
-The result is also a useful engineering signal for O Language. The current source runner is expensive for a workload dominated by recursive calls. The gap is large enough to justify profiling the evaluator and measuring the bytecode and ELF paths separately. It is not enough to say that every O Language program is hundreds of times slower. A web application can spend most of its time waiting on a database or network, and those workloads need their own tests.
+The benchmark separates several different layers: direct source execution, interpreter execution, bytecode compilation, VM execution, and HTTP request handling. The interpreter spends hundreds of milliseconds on this call-heavy Fibonacci function, while the VM path is around 123 ms and a tiny local HTTP handler responds in fractions of a millisecond on the measured route. Neither result predicts every O Language program or production service. The next useful work is to profile representative evaluator workloads and test the web framework with concurrency and real dependencies.
 
-The clearest follow-up is a small benchmark suite rather than a single headline number: arithmetic loops, collection operations, string handling, file I/O, and the same workloads through O Language's source, bytecode, and ELF modes. Each result should include the exact command, compiler flags, runtime version, and whether startup or compilation time is counted.
+A broader suite should add arithmetic loops, collection operations, string handling, file I/O, and concurrent API traffic. Every result needs its exact command, executable version, workload, and timing boundary.
 
 ## References
 
 - [O Language documentation](https://onix-project.com/olanguage/)
 - [O Language source repository](https://gitlab.com/olanguage/olang)
+- [olf web framework repository](https://gitlab.com/olanguage/web/framework)
+- [O Language web framework guide](https://onix-project.com/O_Language/Web_Framework)
 - [Python documentation](https://docs.python.org/3/)
 - [Go documentation](https://go.dev/doc/)
 - [C language reference](https://en.cppreference.com/w/c/language)

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="426" viewBox="0 0 900 426" role="img" aria-label="olf loopback API latency">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="250" y="38" font-family="sans-serif" font-size="22" font-weight="700" fill="#172b4d">olf loopback API latency</text>
+<text x="250" y="65" font-family="sans-serif" font-size="13" fill="#526273">One sequential client, persistent HTTP/1.1 connection, startup excluded.</text>
+<line x1="250.0" y1="92" x2="250.0" y2="384" stroke="#d9e2ec"/>
+<text x="250.0" y="408" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#526273">0 ms</text>
+<line x1="386.2" y1="92" x2="386.2" y2="384" stroke="#d9e2ec"/>
+<text x="386.2" y="408" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#526273">0.175 ms</text>
+<line x1="522.5" y1="92" x2="522.5" y2="384" stroke="#d9e2ec"/>
+<text x="522.5" y="408" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#526273">0.35 ms</text>
+<line x1="658.8" y1="92" x2="658.8" y2="384" stroke="#d9e2ec"/>
+<text x="658.8" y="408" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#526273">0.525 ms</text>
+<line x1="795.0" y1="92" x2="795.0" y2="384" stroke="#d9e2ec"/>
+<text x="795.0" y="408" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#526273">0.7 ms</text>
+<text x="236" y="124" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">GET /api/health p50</text>
+<rect x="250" y="105" width="53.72" height="26" rx="4" fill="#2563eb"/>
+<text x="312.7" y="124" font-family="sans-serif" font-size="13" fill="#243b53">0.069 ms</text>
+<text x="236" y="190" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">GET /api/health p95</text>
+<rect x="250" y="171" width="170.51" height="26" rx="4" fill="#60a5fa"/>
+<text x="429.5" y="190" font-family="sans-serif" font-size="13" fill="#243b53">0.219 ms</text>
+<text x="236" y="256" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">GET /hello/Oytun p50</text>
+<rect x="250" y="237" width="144.04" height="26" rx="4" fill="#d97706"/>
+<text x="403.0" y="256" font-family="sans-serif" font-size="13" fill="#243b53">0.185 ms</text>
+<text x="236" y="322" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">GET /hello/Oytun p95</text>
+<rect x="250" y="303" width="460.91" height="26" rx="4" fill="#f59e0b"/>
+<text x="719.9" y="322" font-family="sans-serif" font-size="13" fill="#243b53">0.592 ms</text>
+</svg>
