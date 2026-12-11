@@ -15,6 +15,8 @@ That is a large gap, and it deserves a precise explanation. This is one delibera
 
 I ran the benchmark on an x86_64 Arch Linux workstation with a 13th Gen Intel Core i5-13420H and 12 online logical CPUs. For the O Language measurements below, I used the current checkout executable (`/home/ted/Workspace/olanguage/olang/olang`), not the older system release. I ran the benchmark on a temporary copy of the exact `fib.ola` source under `/tmp`; the source checkout was not modified.
 
+O Language was updated while these measurements were in progress. Results from the older release were superseded and are not mixed into this table. The figures below use the updated checkout binary. Since the binary and benchmark paths changed between rounds, this is an updated benchmark, not a controlled before-and-after performance claim.
+
 The other tools reported Python 3.14.10, Go 1.27.5, GCC/G++ 16.2.1, Ruby 3.3.8, PHP 8.5.13, Node.js 26.15.0, Rust 1.100.1, OpenJDK 27.0.1, Perl 5.44.0, Lua 5.5.1, and R 4.6.2. The C# program used Microsoft C# compiler 3.9.0-6.21124.20 and Mono 6.12.
 
 I compared O Language with every general-purpose language runtime from the requested list that I could invoke in `PATH`: Python, Go, C, C++, Ruby, and PHP. I extended that list with JavaScript through Node.js, Rust, Java, C# through Mono, Perl, Lua, and R. The machine also has GHC, but its installed Haskell `base` package is missing `Prelude`, so a Haskell program could not be compiled and I left it out of the timing table.
