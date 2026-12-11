@@ -1,58 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1100" viewBox="0 0 1040 1100" role="img" aria-label="Logarithmic Fibonacci 28 fresh-process timing chart for thirteen runtimes and one O Language observation">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1150" viewBox="0 0 1040 1150" role="img" aria-label="Logarithmic Fibonacci 28 process timing chart for fourteen language runtimes with optimizations disabled">
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="265" y="38" font-family="sans-serif" font-size="23" font-weight="700" fill="#172b4d">Fibonacci(28): fresh-process wall time</text>
-<text x="265" y="68" font-family="sans-serif" font-size="14" fill="#526273">Other runtimes: seven-run median. O Language: one current-executable observation.</text>
-<line x1="265.00" y1="110" x2="265.00" y2="1056" stroke="#d9e2ec"/>
-<text x="265.00" y="1081" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#526273">0.1 ms</text>
-<line x1="393.75" y1="110" x2="393.75" y2="1056" stroke="#d9e2ec"/>
-<text x="393.75" y="1081" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#526273">1 ms</text>
-<line x1="522.50" y1="110" x2="522.50" y2="1056" stroke="#d9e2ec"/>
-<text x="522.50" y="1081" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#526273">10 ms</text>
-<line x1="651.25" y1="110" x2="651.25" y2="1056" stroke="#d9e2ec"/>
-<text x="651.25" y="1081" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#526273">100 ms</text>
-<line x1="780.00" y1="110" x2="780.00" y2="1056" stroke="#d9e2ec"/>
-<text x="780.00" y="1081" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#526273">1000 ms</text>
-<text x="251" y="146" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">C</text>
-<rect x="265" y="127" width="155.76" height="27" rx="4" fill="#2563eb"/>
-<text x="428.76" y="146" font-family="sans-serif" font-size="13" fill="#243b53">1.621 ms</text>
-<text x="251" y="210" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Rust</text>
-<rect x="265" y="191" width="177.38" height="27" rx="4" fill="#2563eb"/>
-<text x="450.38" y="210" font-family="sans-serif" font-size="13" fill="#243b53">2.386 ms</text>
-<text x="251" y="274" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">C++</text>
-<rect x="265" y="255" width="183.33" height="27" rx="4" fill="#2563eb"/>
-<text x="456.33" y="274" font-family="sans-serif" font-size="13" fill="#243b53">2.654 ms</text>
-<text x="251" y="338" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Go</text>
-<rect x="265" y="319" width="197.49" height="27" rx="4" fill="#2563eb"/>
-<text x="470.49" y="338" font-family="sans-serif" font-size="13" fill="#243b53">3.419 ms</text>
-<text x="251" y="402" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Java</text>
-<rect x="265" y="383" width="298.08" height="27" rx="4" fill="#2563eb"/>
-<text x="571.08" y="402" font-family="sans-serif" font-size="13" fill="#243b53">20.664 ms</text>
-<text x="251" y="466" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Lua</text>
-<rect x="265" y="447" width="305.68" height="27" rx="4" fill="#2563eb"/>
-<text x="578.68" y="466" font-family="sans-serif" font-size="13" fill="#243b53">23.669 ms</text>
-<text x="251" y="530" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">C#</text>
-<rect x="265" y="511" width="314.48" height="27" rx="4" fill="#2563eb"/>
-<text x="587.48" y="530" font-family="sans-serif" font-size="13" fill="#243b53">27.705 ms</text>
-<text x="251" y="594" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Node.js</text>
-<rect x="265" y="575" width="324.04" height="27" rx="4" fill="#2563eb"/>
-<text x="597.04" y="594" font-family="sans-serif" font-size="13" fill="#243b53">32.869 ms</text>
-<text x="251" y="658" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Python</text>
-<rect x="265" y="639" width="339.17" height="27" rx="4" fill="#2563eb"/>
-<text x="612.17" y="658" font-family="sans-serif" font-size="13" fill="#243b53">43.084 ms</text>
-<text x="251" y="722" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">PHP</text>
-<rect x="265" y="703" width="342.34" height="27" rx="4" fill="#2563eb"/>
-<text x="615.34" y="722" font-family="sans-serif" font-size="13" fill="#243b53">45.599 ms</text>
-<text x="251" y="786" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Ruby</text>
-<rect x="265" y="767" width="362.38" height="27" rx="4" fill="#2563eb"/>
-<text x="635.38" y="786" font-family="sans-serif" font-size="13" fill="#243b53">65.259 ms</text>
-<text x="251" y="850" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Perl</text>
-<rect x="265" y="831" width="384.41" height="27" rx="4" fill="#2563eb"/>
-<text x="657.41" y="850" font-family="sans-serif" font-size="13" fill="#243b53">96.755 ms</text>
-<text x="251" y="914" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">R</text>
-<rect x="265" y="895" width="451.48" height="27" rx="4" fill="#2563eb"/>
-<text x="724.48" y="914" font-family="sans-serif" font-size="13" fill="#243b53">321.078 ms</text>
-<text x="251" y="978" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">O Language direct, one run</text>
-<rect x="265" y="959" width="496.54" height="27" rx="4" fill="#d97706"/>
-<text x="769.54" y="978" font-family="sans-serif" font-size="13" fill="#243b53">718.78 ms, one observation</text>
-<text x="265" y="1081" font-family="sans-serif" font-size="12" fill="#526273">Compilation excluded for compiled languages; fresh process startup included. Logarithmic horizontal scale.</text>
+<text x="265" y="68" font-family="sans-serif" font-size="14" fill="#526273">Seven-run medians after one warm-up. Compiler optimizations disabled where possible.</text>
+<line x1="265.00" y1="116" x2="265.00" y2="1105" stroke="#d9e2ec"/>
+<text x="265.00" y="1130" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#526273">0.1 ms</text>
+<line x1="397.50" y1="116" x2="397.50" y2="1105" stroke="#d9e2ec"/>
+<text x="397.50" y="1130" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#526273">1 ms</text>
+<line x1="530.00" y1="116" x2="530.00" y2="1105" stroke="#d9e2ec"/>
+<text x="530.00" y="1130" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#526273">10 ms</text>
+<line x1="662.50" y1="116" x2="662.50" y2="1105" stroke="#d9e2ec"/>
+<text x="662.50" y="1130" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#526273">100 ms</text>
+<line x1="795.00" y1="116" x2="795.00" y2="1105" stroke="#d9e2ec"/>
+<text x="795.00" y="1130" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#526273">1000 ms</text>
+<text x="251" y="152" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">C</text>
+<rect x="265" y="133" width="201.36" height="27" rx="4" fill="#2563eb"/>
+<text x="474.36" y="152" font-family="sans-serif" font-size="13" fill="#243b53">3.309 ms</text>
+<text x="251" y="218" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Rust</text>
+<rect x="265" y="199" width="209.52" height="27" rx="4" fill="#2563eb"/>
+<text x="482.52" y="218" font-family="sans-serif" font-size="13" fill="#243b53">3.813 ms</text>
+<text x="251" y="284" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Go</text>
+<rect x="265" y="265" width="246.47" height="27" rx="4" fill="#2563eb"/>
+<text x="519.47" y="284" font-family="sans-serif" font-size="13" fill="#243b53">7.247 ms</text>
+<text x="251" y="350" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">C++</text>
+<rect x="265" y="331" width="254.51" height="27" rx="4" fill="#2563eb"/>
+<text x="527.51" y="350" font-family="sans-serif" font-size="13" fill="#243b53">8.334 ms</text>
+<text x="251" y="416" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Lua</text>
+<rect x="265" y="397" width="312.40" height="27" rx="4" fill="#2563eb"/>
+<text x="585.40" y="416" font-family="sans-serif" font-size="13" fill="#243b53">22.789 ms</text>
+<text x="251" y="482" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">C#</text>
+<rect x="265" y="463" width="320.07" height="27" rx="4" fill="#2563eb"/>
+<text x="593.07" y="482" font-family="sans-serif" font-size="13" fill="#243b53">26.040 ms</text>
+<text x="251" y="548" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Java</text>
+<rect x="265" y="529" width="342.88" height="27" rx="4" fill="#2563eb"/>
+<text x="615.88" y="548" font-family="sans-serif" font-size="13" fill="#243b53">38.706 ms</text>
+<text x="251" y="614" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">PHP</text>
+<rect x="265" y="595" width="347.04" height="27" rx="4" fill="#2563eb"/>
+<text x="620.04" y="614" font-family="sans-serif" font-size="13" fill="#243b53">41.608 ms</text>
+<text x="251" y="680" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Python</text>
+<rect x="265" y="661" width="348.54" height="27" rx="4" fill="#2563eb"/>
+<text x="621.54" y="680" font-family="sans-serif" font-size="13" fill="#243b53">42.707 ms</text>
+<text x="251" y="746" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Node.js, jitless</text>
+<rect x="265" y="727" width="360.63" height="27" rx="4" fill="#2563eb"/>
+<text x="633.63" y="746" font-family="sans-serif" font-size="13" fill="#243b53">52.689 ms</text>
+<text x="251" y="812" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Ruby</text>
+<rect x="265" y="793" width="370.17" height="27" rx="4" fill="#2563eb"/>
+<text x="643.17" y="812" font-family="sans-serif" font-size="13" fill="#243b53">62.197 ms</text>
+<text x="251" y="878" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">Perl</text>
+<rect x="265" y="859" width="396.02" height="27" rx="4" fill="#2563eb"/>
+<text x="669.02" y="878" font-family="sans-serif" font-size="13" fill="#243b53">97.467 ms</text>
+<text x="251" y="944" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">R</text>
+<rect x="265" y="925" width="467.41" height="27" rx="4" fill="#2563eb"/>
+<text x="740.41" y="944" font-family="sans-serif" font-size="13" fill="#243b53">336.999 ms</text>
+<text x="251" y="1010" text-anchor="end" font-family="sans-serif" font-size="14" fill="#243b53">O Language</text>
+<rect x="265" y="991" width="505.77" height="27" rx="4" fill="#d97706"/>
+<text x="778.77" y="1010" font-family="sans-serif" font-size="13" fill="#243b53">656.316 ms</text>
+<text x="265" y="1130" font-family="sans-serif" font-size="12" fill="#526273">Compilation excluded from timed runs. Fresh-process startup included. Logarithmic scale.</text>
 </svg>

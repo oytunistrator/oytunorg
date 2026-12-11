@@ -7,7 +7,7 @@ comments: true
 toc: true
 ---
 
-I compared a small recursive Fibonacci program across the language runtimes installed on my workstation, then measured the current O Language executable separately with both a direct source run and its built-in benchmark command. A fresh-process run of `fib(28)` measured a 671.518 ms median across seven launches. In the latest `bench --engine all` pair, interpreter averages were 599.691 and 614.198 ms per measured run, while VM averages were about 118 ms. The `Total` fields are sums across ten measured runs, not the time for one O Language run.
+I compared a small recursive Fibonacci program across the language runtimes installed on my workstation, then measured the current O Language executable separately with both a direct source run and its built-in benchmark command. A fresh-process run of `fib(28)` measured a 656.316 ms median across seven launches. In the latest `bench --engine all` pair, interpreter averages were 599.691 and 614.198 ms per measured run, while VM averages were about 118 ms. The `Total` fields are sums across ten measured runs, not the time for one O Language run.
 
 That is a large gap, and it deserves a precise explanation. This is one deliberately small benchmark, not a universal ranking of languages. It measures naive recursive function calls in a fresh process. It does not measure web requests, database access, compilation time, or how these languages behave on a real application.
 
@@ -23,7 +23,7 @@ Recent O Language project work has also covered the web development workflow: a 
 
 ## The benchmark
 
-Each cross-language program calculates naive recursive Fibonacci, `fib(28)`, and prints `317811`. The recurrence expands to 1,028,457 calls, including base cases. It is a deliberately narrow way to expose function-call overhead, not a general performance score.
+Each cross-language program calculates naive recursive Fibonacci, `fib(28)`, and prints `317811`. The recurrence expands to 1,028,457 calls, including base cases. It is a deliberately narrow way to expose function-call overhead, not a general performance score. Since optimizing compilers can transform this recurrence, I disabled optimizer passes where the toolchain allows it; these are runtime comparisons, not best-optimized-build rankings.
 
 Here is the O Language version. `def` binds the function, `fn` introduces its parameters, and `itostr` converts the integer result because `output` expects text.
 
@@ -55,15 +55,17 @@ print(fib(28))
 
 ```go
 package main
+import "fmt"
+//go:noinline
 func fib(n int) int { if n < 2 { return n }; return fib(n-1) + fib(n-2) }
-func main() { println(fib(28)) }
+func main() { fmt.Println(fib(28)) }
 ```
 
 ### C
 
 ```c
 #include <stdio.h>
-long long fib(int n) { if (n < 2) return n; return fib(n-1) + fib(n-2); }
+__attribute__((noinline)) long long fib(int n) { if (n < 2) return n; return fib(n-1) + fib(n-2); }
 int main(void) { printf("%lld\n", fib(28)); }
 ```
 
@@ -71,7 +73,7 @@ int main(void) { printf("%lld\n", fib(28)); }
 
 ```cpp
 #include <iostream>
-long long fib(int n) { if (n < 2) return n; return fib(n-1) + fib(n-2); }
+__attribute__((noinline)) long long fib(int n) { if (n < 2) return n; return fib(n-1) + fib(n-2); }
 int main() { std::cout << fib(28) << '\n'; }
 ```
 
@@ -126,6 +128,7 @@ cat(fib(28), "\n")
 ### Rust
 
 ```rust
+#[inline(never)]
 fn fib(n: i64) -> i64 { if n < 2 { n } else { fib(n-1) + fib(n-2) } }
 fn main() { println!("{}", fib(28)); }
 ```
@@ -151,30 +154,30 @@ class MainClass {
 
 ## Results
 
-I built C and C++ with GCC `-O2`, Go with `GO111MODULE=off go build`, Rust with `rustc -O`, and C# with `csc -optimize+`. I compiled Java to a class file once. Compilation is excluded. For the cross-language samples, each timed run launched a fresh process; interpreter or virtual machine startup is included. I used `perf_counter_ns`, checked the output, warmed up the current O Language binary once, then measured seven fresh-process runs. The values below are medians and observed ranges. The O Language row uses the same seven-run method as the other languages.
+I built C and C++ with GCC `-O0 -fno-inline -fno-optimize-sibling-calls`, Go with `-gcflags=all=-N -l`, Rust with `-C opt-level=0 -C no-prepopulate-passes`, and C# with `csc -optimize-` plus Mono `--optimize=-all`. Java ran with `-Xint`; Node.js ran with `--jitless`. Compilation is excluded. Each timed sample launched a fresh process, so startup is included. After one warm-up per language, I used `perf_counter_ns` and measured seven fresh-process runs for each. All programs were checked for the same output, `317811`.
 
-![Logarithmic chart of Fibonacci(28) process times across installed language runtimes. O Language and the other runtimes are shown as seven-run medians.](/assets/img/olang-benchmark-fib28.svg)
+![Logarithmic chart of Fibonacci(28) fresh-process times for fourteen language runtimes. Compiler optimizations were disabled where possible.](/assets/img/olang-benchmark-fib28.svg)
 
-_Figure 1: Wall time for a fresh process. The horizontal axis is logarithmic; compilation is excluded. Every bar is a seven-run median; O Language was launched directly from its `.ola` source._
+_Figure 1: Wall time for a fresh process. The horizontal axis is logarithmic; compilation is excluded. Every bar is a seven-run median; O Language was launched directly from its `.ola` source. Compiler optimization settings are recorded above._
 
 | Language | Median | Range |
 | --- | ---: | ---: |
-| C | 1.621 ms | 1.287 to 1.714 ms |
-| Rust | 2.386 ms | 1.858 to 2.540 ms |
-| C++ | 2.654 ms | 2.071 to 3.423 ms |
-| Go | 3.419 ms | 2.947 to 5.900 ms |
-| Java | 20.664 ms | 17.552 to 32.690 ms |
-| Lua | 23.669 ms | 18.572 to 27.236 ms |
-| C# | 27.705 ms | 23.700 to 32.219 ms |
-| Node.js | 32.869 ms | 25.893 to 45.511 ms |
-| Python | 43.084 ms | 37.833 to 47.536 ms |
-| PHP | 45.599 ms | 42.815 to 49.719 ms |
-| Ruby | 65.259 ms | 59.953 to 73.034 ms |
-| Perl | 96.755 ms | 93.005 to 103.275 ms |
-| R | 321.078 ms | 310.829 to 339.829 ms |
-| O Language, direct source run | 671.518 ms | 567.118 to 830.646 ms |
+| C | 3.309 ms | 2.968 to 3.465 ms |
+| Rust | 3.813 ms | 3.284 to 5.246 ms |
+| Go | 7.247 ms | 6.179 to 8.525 ms |
+| C++ | 8.334 ms | 5.021 to 14.264 ms |
+| Lua | 22.789 ms | 18.129 to 27.421 ms |
+| C# | 26.040 ms | 23.545 to 32.359 ms |
+| Java | 38.706 ms | 36.052 to 47.021 ms |
+| PHP | 41.608 ms | 41.162 to 48.332 ms |
+| Python | 42.707 ms | 38.522 to 47.916 ms |
+| Node.js | 52.689 ms | 51.066 to 61.932 ms |
+| Ruby | 62.197 ms | 59.401 to 75.830 ms |
+| Perl | 97.467 ms | 92.996 to 101.299 ms |
+| R | 336.999 ms | 322.753 to 347.158 ms |
+| O Language, direct source run | 656.316 ms | 557.356 to 760.056 ms |
 
-Every language program printed the expected result. The O Language direct-run sample had a 671.518 ms median across seven fresh launches (567.118 to 830.646 ms). Two additional one-off direct runs measured 731.80 ms and 762.270 ms, within the same observed range.
+Every language program printed the expected result. The optimizer-disabled C and Rust times are higher than the earlier `-O2` and `-O` runs because those compiler settings could transform the recursive call path. Those optimized numbers are excluded from this comparison.
 
 ### O Language interpreter, compiler, and VM
 
