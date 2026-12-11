@@ -55,7 +55,6 @@ social:
 # Build settings
 theme: jekyll-theme-chirpy
 plugins:
-  - jekyll-feed
   - jekyll-admin
   - jekyll-redirect-from
 
@@ -227,3 +226,6 @@ jekyll-archives:
   permalinks:
     tag: /tags/:name/
     category: /categories/:name/
+
+feed:
+  path: /feed-posts.xml

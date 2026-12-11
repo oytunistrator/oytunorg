@@ -2,7 +2,7 @@
 title: Exploring the Power of Open Source
 layout: post
 categories: [Life, Linux]
-tags: [life, Linux]
+tags: [life, linux]
 comments: true
 ---
 
