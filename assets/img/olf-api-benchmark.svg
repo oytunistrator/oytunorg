@@ -1,29 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" role="img" aria-label="Loopback API p50 and p95 latency for current O Language binary">
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="400" viewBox="0 0 980 400">
 <rect width="100%" height="100%" fill="#fff"/>
-<text x="250" y="38" font-family="sans-serif" font-size="22" font-weight="700" fill="#172b4d">olf loopback API latency</text>
-<text x="250" y="66" font-family="sans-serif" font-size="13" fill="#526273">Current O Language binary. One sequential client, persistent HTTP/1.1.</text>
-<line x1="250.00" y1="97" x2="250.00" y2="387" stroke="#d9e2ec"/>
-<text x="250.00" y="411" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#526273">0.0 ms</text>
-<line x1="349.09" y1="97" x2="349.09" y2="387" stroke="#d9e2ec"/>
-<text x="349.09" y="411" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#526273">0.1 ms</text>
-<line x1="448.18" y1="97" x2="448.18" y2="387" stroke="#d9e2ec"/>
-<text x="448.18" y="411" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#526273">0.2 ms</text>
-<line x1="547.27" y1="97" x2="547.27" y2="387" stroke="#d9e2ec"/>
-<text x="547.27" y="411" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#526273">0.3 ms</text>
-<line x1="646.36" y1="97" x2="646.36" y2="387" stroke="#d9e2ec"/>
-<text x="646.36" y="411" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#526273">0.4 ms</text>
-<line x1="745.45" y1="97" x2="745.45" y2="387" stroke="#d9e2ec"/>
-<text x="745.45" y="411" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#526273">0.5 ms</text>
-<text x="236" y="128" text-anchor="end" font-family="sans-serif" font-size="13" fill="#243b53">health p50</text>
-<rect x="250" y="110" width="109.00" height="26" rx="4" fill="#2563eb"/>
-<text x="367.00" y="128" font-family="sans-serif" font-size="12" fill="#243b53">0.110 ms</text>
-<text x="236" y="192" text-anchor="end" font-family="sans-serif" font-size="13" fill="#243b53">health p95</text>
-<rect x="250" y="174" width="467.71" height="26" rx="4" fill="#60a5fa"/>
-<text x="725.71" y="192" font-family="sans-serif" font-size="12" fill="#243b53">0.472 ms</text>
-<text x="236" y="256" text-anchor="end" font-family="sans-serif" font-size="13" fill="#243b53">hello p50</text>
-<rect x="250" y="238" width="58.46" height="26" rx="4" fill="#d97706"/>
-<text x="316.46" y="256" font-family="sans-serif" font-size="12" fill="#243b53">0.059 ms</text>
-<text x="236" y="320" text-anchor="end" font-family="sans-serif" font-size="13" fill="#243b53">hello p95</text>
-<rect x="250" y="302" width="191.25" height="26" rx="4" fill="#f59e0b"/>
-<text x="449.25" y="320" font-family="sans-serif" font-size="12" fill="#243b53">0.193 ms</text>
+<style>text{font-family:Inter,Arial,sans-serif;fill:#172033}.title{font-size:21px;font-weight:700}.sub{font-size:13px;fill:#526176}.label{font-size:13px}.small{font-size:11px}.grid{stroke:#d9e1ea;stroke-width:1}.axis{stroke:#66758a;stroke-width:1}</style>
+<text x="38" y="34" class="title">OLF loopback API latency: previous and current run</text>
+<text x="38" y="55" class="sub">Sequential HTTP/1.1 requests on loopback. Lower is faster. Latency axis in milliseconds.</text>
+<line x1="235.0" y1="75" x2="235.0" y2="330" class="grid"/>
+<text x="235.0" y="352" text-anchor="middle" class="small">0.0 ms</text>
+<line x1="355.9" y1="75" x2="355.9" y2="330" class="grid"/>
+<text x="355.9" y="352" text-anchor="middle" class="small">0.1 ms</text>
+<line x1="476.8" y1="75" x2="476.8" y2="330" class="grid"/>
+<text x="476.8" y="352" text-anchor="middle" class="small">0.2 ms</text>
+<line x1="597.7" y1="75" x2="597.7" y2="330" class="grid"/>
+<text x="597.7" y="352" text-anchor="middle" class="small">0.3 ms</text>
+<line x1="718.6" y1="75" x2="718.6" y2="330" class="grid"/>
+<text x="718.6" y="352" text-anchor="middle" class="small">0.4 ms</text>
+<line x1="839.5" y1="75" x2="839.5" y2="330" class="grid"/>
+<text x="839.5" y="352" text-anchor="middle" class="small">0.5 ms</text>
+<text x="220" y="109" text-anchor="end" class="label">Health p50</text>
+<line x1="235" y1="96" x2="368.0" y2="96" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="368.0" cy="96" r="5" fill="#64748b"/>
+<text x="377.0" y="100" class="small">0.110 ms</text>
+<line x1="235" y1="116" x2="311.2" y2="116" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="311.2" cy="116" r="5" fill="#0f766e"/>
+<text x="320.2" y="120" class="small">0.063 ms</text>
+<text x="220" y="166" text-anchor="end" class="label">Health p95</text>
+<line x1="235" y1="153" x2="805.7" y2="153" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="805.7" cy="153" r="5" fill="#64748b"/>
+<text x="814.7" y="157" class="small">0.472 ms</text>
+<line x1="235" y1="173" x2="534.9" y2="173" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="534.9" cy="173" r="5" fill="#0f766e"/>
+<text x="543.9" y="177" class="small">0.248 ms</text>
+<text x="220" y="223" text-anchor="end" class="label">Hello p50</text>
+<line x1="235" y1="210" x2="306.3" y2="210" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="306.3" cy="210" r="5" fill="#64748b"/>
+<text x="315.3" y="214" class="small">0.059 ms</text>
+<line x1="235" y1="230" x2="317.2" y2="230" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="317.2" cy="230" r="5" fill="#0f766e"/>
+<text x="326.2" y="234" class="small">0.068 ms</text>
+<text x="220" y="280" text-anchor="end" class="label">Hello p95</text>
+<line x1="235" y1="267" x2="468.4" y2="267" stroke="#64748b" stroke-width="8" stroke-linecap="round"/>
+<circle cx="468.4" cy="267" r="5" fill="#64748b"/>
+<text x="477.4" y="271" class="small">0.193 ms</text>
+<line x1="235" y1="287" x2="488.9" y2="287" stroke="#0f766e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="488.9" cy="287" r="5" fill="#0f766e"/>
+<text x="497.9" y="291" class="small">0.210 ms</text>
+<line x1="235" y1="330" x2="900" y2="330" class="axis"/>
+<circle cx="330" cy="380" r="5" fill="#64748b"/><text x="340" y="384" class="small">Earlier benchmark</text>
+<circle cx="520" cy="380" r="5" fill="#0f766e"/><text x="530" y="384" class="small">Current binary</text>
 </svg>

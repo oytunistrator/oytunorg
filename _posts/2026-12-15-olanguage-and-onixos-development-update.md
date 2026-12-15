@@ -17,61 +17,90 @@ The measurements below cover the requested `olang` binary and fresh comparisons 
 
 ## Updated O Language benchmarks
 
-The previous benchmark post used naive recursive Fibonacci, `fib(28)`, and reported both fresh `olang run` timings and the built-in engine benchmark. The same input program was measured again with the existing `olang` binary. Each built-in engine run used one warm-up and ten measured iterations. Two independent rounds are shown alongside the previously published rounds.
+I reran the Fibonacci workload with the updated O Language executable. The program recursively calculates `fib(28)` and prints `317811`. The December 11 benchmark's `178.781 ms` O Language median is retained below as the historical baseline; every current value in this section comes from fresh timing runs.
 
-For the fresh-process `olang run` comparison, the median moved from **178.781 ms** in the December 11 article to **29.020 ms** in this run. That is 149.761 ms less and an 83.8% lower median; the earlier median was about 6.16 times the new one on this Fibonacci workload. In the updated cross-language table, O Language is faster than Java, PHP, Python, Node.js, Ruby, Perl, and R. C, Rust, Go, C++, Lua, and C# on Mono remain faster in these measurements.
+The fresh-process `olang run` median is now **27.629 ms**, down from **178.781 ms** in the earlier benchmark. That is a 151.152 ms reduction, or 84.5% lower, on this workload. The earlier run is a reference point, not a controlled attribution to any single code change.
 
-![Logarithmic comparison of O Language Interpreter, Compiler, VM, and Native engine benchmark medians from the previous and updated runs.](/assets/img/olang-engine-benchmark-update.svg)
+![Logarithmic comparison of O Language engine timings from the earlier benchmark and the current O Language executable.](/assets/img/olang-engine-benchmark-update.svg)
 
-The latest built-in benchmark produced these medians:
+The built-in benchmark was run with `--engine all --count 10 --warmup 1`. The previous column is the last repeat recorded in the December 11 article. The current column is the latest run with the specified binary. The compiler row measures bytecode compilation; VM and Native preparation is reported separately and excluded from engine runtime.
 
-| Engine | Updated round A | Updated repeat | Preparation excluded |
-| --- | ---: | ---: | --- |
-| Interpreter | 15.103 ms | 14.998 ms | none |
-| Compiler | 102.390 µs | 54.943 µs | none |
-| VM | 15.173 ms | 14.916 ms | 79.044 µs / 45.423 µs |
-| Native | 1.326 ms | 2.383 ms | 75.883 ms / 68.572 ms |
+| Engine | Earlier benchmark | Current binary | Change |
+| --- | ---: | ---: | ---: |
+| Interpreter | 150.111 ms | 15.041 ms | 90.0% lower |
+| Compiler | 14.665 µs | 50.936 µs | 3.47x higher |
+| VM | 105.525 ms | 14.918 ms | 85.9% lower |
+| Native | 2.545 ms | 2.149 ms | 15.6% lower |
 
-The Compiler row measures bytecode compilation, not execution. VM and Native preparation is reported separately by `olang bench`; it is excluded from each engine's per-run time. Native preparation includes native compilation. For a separate command-level view, `run` and `compile` were timed as fresh CLI processes, then the resulting native executable was timed independently. Each measurement used one warm-up and ten measured runs, with process startup included.
+In the latest run, the VM preparation measured 47.369 µs and Native preparation measured 73.386 ms. The Native average includes execution only; its preparation includes native compilation. These engine measurements run repeatedly inside the benchmark process, so they are different from command-level timings.
 
-![Logarithmic comparison of fresh-process O Language run, compile, and compiled-executable command timings.](/assets/img/olang-run-compile-benchmark.svg)
+![Logarithmic comparison of current fresh-process O Language run, compile, and compiled executable timings.](/assets/img/olang-run-compile-benchmark.svg)
 
-| Command or stage | Median | Range |
-| --- | ---: | ---: |
-| `olang run fib28.ola` | 27.773 ms | 23.707 to 37.920 ms |
-| `olang compile fib28.ola -o /tmp/fib28` | 87.341 ms | 80.988 to 91.468 ms |
-| Compiled executable | 2.363 ms | 2.088 to 2.592 ms |
+The command-level timings below each include a warm-up followed by ten measured fresh processes. Compilation includes the compiler process and native toolchain work. The executable timing starts after compilation and measures only the produced program.
 
-Compilation time includes the `olang compile` process and native C compilation/linking, but excludes running the output. The built program and both `run` paths printed `317811`.
+| Command or stage | Earlier result | Current median | Current range |
+| --- | ---: | ---: | ---: |
+| `olang run --file fib.ola` | 178.781 ms | 27.565 ms | 23.286 to 32.301 ms |
+| `olang compile --file fib.ola` | 76.935 ms | 92.596 ms | 78.134 to 100.766 ms |
+| Compiled executable | 2.448 ms | 1.638 ms | 1.198 to 2.127 ms |
+
+The current `run` median is 84.6% lower than the earlier fresh-process median, and the compiled executable median is 33.1% lower than its earlier result. The current compile command is 20.4% higher than the earlier repeat. That command measures producing the executable, not running it, and includes native compiler and linker work. All current paths printed `317811`.
 
 ### Comparison with other installed languages
 
-The cross-language run uses the same `fib(28)` recurrence as the earlier comparison. It launches a fresh process for each sample, checks for `317811`, excludes compilation, and reports the median of seven measured runs after one warm-up. Compiler optimizations were disabled where the toolchain allows it, and Node.js used `--jitless`. The source shapes and compiler settings follow the earlier benchmark post.
+I repeated the same `fib(28)` workload for the thirteen languages in the earlier comparison. Each timed sample started a fresh process, printed and checked `317811`, and excluded compilation. I used one warm-up and seven measured samples per language. Optimization settings remain as documented in the earlier article. The table keeps the December 11 median as the reference, replaces the newer column with measurements from this run, and sorts rows by current median from fastest to slowest. This table compares `olang run` with each language runtime.
 
-![Fresh-process Fibonacci(28) medians and ranges for O Language and the same thirteen installed language runtimes used in the previous comparison.](/assets/img/olang-language-comparison-update.svg)
+![Fresh-process Fibonacci(28) medians and ranges for O Language and thirteen other installed language runtimes, measured with the updated O Language binary.](/assets/img/olang-language-comparison-update.svg)
 
-| Language | Previous median | Updated median | Updated range |
+| Language | Earlier median | Current median | Current range |
 | --- | ---: | ---: | ---: |
-| C | 3.309 ms | 6.401 ms | 5.774 to 8.139 ms |
-| Rust | 3.813 ms | 5.624 ms | 3.825 to 7.455 ms |
-| Go | 7.247 ms | 4.663 ms | 4.307 to 6.644 ms |
-| C++ | 8.334 ms | 6.919 ms | 5.636 to 8.475 ms |
-| Lua | 22.789 ms | 23.397 ms | 18.338 to 31.082 ms |
-| C# on Mono | 26.040 ms | 26.800 ms | 24.310 to 35.228 ms |
-| Java | 38.706 ms | 38.368 ms | 35.627 to 43.082 ms |
-| PHP | 41.608 ms | 43.933 ms | 41.498 to 47.852 ms |
-| Python | 42.707 ms | 43.774 ms | 37.424 to 48.664 ms |
-| Node.js | 52.689 ms | 54.178 ms | 52.501 to 61.369 ms |
-| Ruby | 62.197 ms | 60.919 ms | 60.193 to 66.931 ms |
-| Perl | 97.467 ms | 94.896 ms | 92.103 to 98.214 ms |
-| O Language | 178.781 ms | 29.020 ms | 26.164 to 39.997 ms |
-| R | 336.999 ms | 319.490 ms | 309.545 to 331.315 ms |
+| Rust | 3.813 ms | 5.413 ms | 3.127 to 7.885 ms |
+| C | 3.309 ms | 7.164 ms | 5.720 to 9.628 ms |
+| Go | 7.247 ms | 7.289 ms | 4.783 to 10.746 ms |
+| C++ | 8.334 ms | 7.622 ms | 6.474 to 8.992 ms |
+| O Language, `run` | 178.781 ms | 27.629 ms | 23.061 to 33.344 ms |
+| C# on Mono | 26.040 ms | 28.689 ms | 24.898 to 32.394 ms |
+| Lua | 22.789 ms | 29.937 ms | 18.340 to 34.367 ms |
+| Java | 38.706 ms | 40.555 ms | 33.652 to 48.126 ms |
+| Python | 42.707 ms | 42.436 ms | 38.077 to 50.732 ms |
+| PHP | 41.608 ms | 46.138 ms | 41.448 to 53.368 ms |
+| Node.js | 52.689 ms | 57.274 ms | 49.308 to 59.307 ms |
+| Ruby | 62.197 ms | 60.119 ms | 59.194 to 66.254 ms |
+| Perl | 97.467 ms | 93.477 ms | 91.832 to 100.812 ms |
+| R | 336.999 ms | 321.944 ms | 311.546 to 334.433 ms |
 
-This remains a narrow recursive-call workload. In these measurements, the O Language `run` process printed the expected result and had a 29.020 ms median. The change from the earlier 178.781 ms figure is a comparison of two recorded sessions and executable revisions, not proof that a specific feature caused a speedup. The C, C++, Rust, and several other timings also shifted between sessions, which is one reason to keep each median beside its measured range.
+O Language's new median is lower than the medians for Lua, C# on Mono, Java, PHP, Python, Node.js, Ruby, Perl, and R. The C# and Lua ranges overlap O Language's range, so those median orderings are not cleanly separated by these samples. The O Language range does not overlap the measured ranges for Java, PHP, Python, Node.js, Ruby, Perl, or R. C, Rust, Go, and C++ have lower medians than O Language in this run.
 
-The measured executable identifies itself as `4.8-195-g302113b-dirty` and was last modified on December 15, 2026 at 09:39 local time. The repository head is `6a8a1da`, committed at 09:40. The results therefore describe the specified binary, not the later source commits that added and fixed native HTTP routing, database support, and exception-scope behavior. The previous and updated measurements are useful as snapshots, but they are not a controlled before-and-after test: the executable revision and benchmark timing session differ. These Fibonacci timings do not measure HTTP throughput, SQLite performance, compilation of a real application, or the new type system's checking cost.
+This is still one recursive-call workload, not a general language ranking. Results changed for several other runtimes between sessions too, and the old and new sessions differ in executable revision and timing conditions. The change from 178.781 ms to 27.629 ms is observable in the recorded samples, but it does not isolate the effect of a particular feature. The compiler benchmark also rose from 14.665 µs to 50.936 µs, which is why I report each engine independently instead of summarizing all rows as a universal speedup.
 
-The O Language repository also contains behavioral tests for native HTTP, HTTPS, multipart uploads, and SQLite, alongside Interpreter and VM server tests. Those check request and database behavior; they do not provide comparable API latency or throughput numbers across programming languages. No API performance result is claimed here because this benchmark run measured Fibonacci execution rather than an HTTP workload.
+### Native executable comparison
+
+The `run` row above executes O Language source through its runtime. I also compared compiled executables separately so the comparison uses the same execution boundary. I built O Language with optimization level 2, C and C++ with `-O2` and inlining and sibling-call optimization disabled, Rust with optimization level 2, and Go with its default optimizer. Each executable printed `317811`; timings include fresh process startup and use one warm-up plus seven measured runs.
+
+![Fresh-process Fibonacci(28) medians and ranges for optimized native executables.](/assets/img/olang-compiled-language-comparison.svg)
+
+| Native executable | Median | Range |
+| --- | ---: | ---: |
+| O Language | 1.738 ms | 1.443 to 2.752 ms |
+| Rust | 3.550 ms | 3.501 to 4.677 ms |
+| C | 4.812 ms | 3.464 to 7.679 ms |
+| C++ | 5.268 ms | 3.392 to 7.341 ms |
+| Go | 6.707 ms | 6.456 to 8.278 ms |
+
+The O Language native executable has the lowest median in this compiled subset, about 2.04 times lower than Rust's median. Its measured range is also below the minimum observed for each of the other four executables. These results apply to this recursive Fibonacci input and compiler configuration, not to all programs or workloads.
+
+### Loopback API measurements
+
+I repeated the earlier OLF loopback checks with the current binary and the same two JSON responses: `GET /api/health` and `GET /hello/Oytun`. The client warmed each route with 20 requests, then sent three rounds of 500 sequential requests over a persistent HTTP/1.1 connection. Every response was checked for status 200 and the expected body. The server ran on loopback; startup time is excluded.
+
+![Comparison of previous and current OLF loopback API p50 and p95 latency measurements.](/assets/img/olf-api-benchmark.svg)
+
+| Route | Earlier p50 / p95 | Current p50 / p95 | Earlier rate | Current rate |
+| --- | ---: | ---: | ---: | ---: |
+| `GET /api/health` | 0.110 / 0.472 ms | 0.063 / 0.248 ms | 5,883 req/s | 10,680 req/s |
+| `GET /hello/Oytun` | 0.059 / 0.193 ms | 0.068 / 0.210 ms | 12,409 req/s | 11,235 req/s |
+
+These are sequential single-client loopback results, not concurrent capacity or production network measurements. The current health route has lower p50 and p95 latency in this run; the hello route is slightly slower than its earlier sample. As with Fibonacci, the sessions are snapshots taken under different process and host conditions, so they do not isolate the cause of the difference. The O Language repository also contains behavioral tests for native HTTP, HTTPS, multipart uploads, and SQLite; those tests check behavior rather than API performance.
 
 ## O Language - New Features and Improvements
 

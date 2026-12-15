@@ -1,29 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360">
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="350" viewBox="0 0 980 350">
 <rect width="100%" height="100%" fill="#fff"/>
-<style>text{font-family:Inter,Arial,sans-serif;fill:#172033}.small{font-size:12px}.label{font-size:14px}.title{font-size:21px;font-weight:700}.sub{font-size:13px;fill:#526176}.grid{stroke:#d9e1ea}.axis{stroke:#66758a}</style>
-<text x="42" y="36" class="title">O Language CLI and native execution timings</text>
-<text x="42" y="57" class="sub">Fibonacci(28), 10 measured runs after one warm-up. Fresh process startup is included.</text>
-<line x1="190.0" y1="70" x2="190.0" y2="290" class="grid"/>
-<text x="190.0" y="312" text-anchor="middle" class="small">0.1 ms</text>
-<line x1="400.0" y1="70" x2="400.0" y2="290" class="grid"/>
-<text x="400.0" y="312" text-anchor="middle" class="small">1 ms</text>
-<line x1="610.0" y1="70" x2="610.0" y2="290" class="grid"/>
-<text x="610.0" y="312" text-anchor="middle" class="small">10 ms</text>
-<line x1="820.0" y1="70" x2="820.0" y2="290" class="grid"/>
-<text x="820.0" y="312" text-anchor="middle" class="small">100 ms</text>
-<line x1="1030.0" y1="70" x2="1030.0" y2="290" class="grid"/>
-<text x="1030.0" y="312" text-anchor="middle" class="small">1000 ms</text>
-<text x="175" y="110" text-anchor="end" class="label">`olang run` median</text>
-<line x1="190" y1="105" x2="703.2" y2="105" stroke="#0f766e" stroke-width="12" stroke-linecap="round"/>
-<circle cx="703.2" cy="105" r="7" fill="#0f766e" stroke="#fff" stroke-width="2"/>
-<text x="716.2" y="110" class="small">27.773 ms</text>
-<text x="175" y="185" text-anchor="end" class="label">`olang compile` median</text>
-<line x1="190" y1="180" x2="807.7" y2="180" stroke="#7c3aed" stroke-width="12" stroke-linecap="round"/>
-<circle cx="807.7" cy="180" r="7" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
-<text x="820.7" y="185" class="small">87.341 ms</text>
-<text x="175" y="260" text-anchor="end" class="label">compiled executable median</text>
-<line x1="190" y1="255" x2="478.4" y2="255" stroke="#ea580c" stroke-width="12" stroke-linecap="round"/>
-<circle cx="478.4" cy="255" r="7" fill="#ea580c" stroke="#fff" stroke-width="2"/>
-<text x="491.4" y="260" class="small">2.363 ms</text>
-<line x1="190" y1="290" x2="820" y2="290" class="axis"/>
+<style>text{font-family:Inter,Arial,sans-serif;fill:#172033}.title{font-size:21px;font-weight:700}.sub{font-size:13px;fill:#526176}.label{font-size:13px}.small{font-size:11px}.grid{stroke:#d9e1ea;stroke-width:1}.axis{stroke:#66758a;stroke-width:1}</style>
+<text x="38" y="34" class="title">O Language CLI and native execution timings</text>
+<text x="38" y="55" class="sub">Fibonacci(28), current binary, median of ten fresh processes after one warm-up.</text>
+<line x1="220.0" y1="75" x2="220.0" y2="285" class="grid"/>
+<text x="220.0" y="307" text-anchor="middle" class="small">0.1 ms</text>
+<line x1="431.0" y1="75" x2="431.0" y2="285" class="grid"/>
+<text x="431.0" y="307" text-anchor="middle" class="small">1 ms</text>
+<line x1="641.9" y1="75" x2="641.9" y2="285" class="grid"/>
+<text x="641.9" y="307" text-anchor="middle" class="small">10 ms</text>
+<line x1="852.9" y1="75" x2="852.9" y2="285" class="grid"/>
+<text x="852.9" y="307" text-anchor="middle" class="small">100 ms</text>
+<text x="205" y="119" text-anchor="end" class="label">olang run</text>
+<line x1="220" y1="115" x2="734.8" y2="115" stroke="#0f766e" stroke-width="12" stroke-linecap="round"/>
+<circle cx="734.8" cy="115" r="7" fill="#0f766e" stroke="#fff" stroke-width="2"/>
+<text x="746.8" y="119" class="small">27.565 ms</text>
+<text x="205" y="189" text-anchor="end" class="label">olang compile</text>
+<line x1="220" y1="185" x2="845.8" y2="185" stroke="#7c3aed" stroke-width="12" stroke-linecap="round"/>
+<circle cx="845.8" cy="185" r="7" fill="#7c3aed" stroke="#fff" stroke-width="2"/>
+<text x="857.8" y="189" class="small">92.596 ms</text>
+<text x="205" y="259" text-anchor="end" class="label">compiled executable</text>
+<line x1="220" y1="255" x2="476.2" y2="255" stroke="#ea580c" stroke-width="12" stroke-linecap="round"/>
+<circle cx="476.2" cy="255" r="7" fill="#ea580c" stroke="#fff" stroke-width="2"/>
+<text x="488.2" y="259" class="small">1.638 ms</text>
+<line x1="220" y1="285" x2="890" y2="285" class="axis"/>
 </svg>

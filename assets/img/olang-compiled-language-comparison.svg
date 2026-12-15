@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="350" viewBox="0 0 1000 350">
+<rect width="100%" height="100%" fill="#fff"/>
+<style>text{font-family:Inter,Arial,sans-serif;fill:#172033}.title{font-size:21px;font-weight:700}.sub{font-size:13px;fill:#526176}.label{font-size:13px}.small{font-size:11px}.grid{stroke:#d9e1ea;stroke-width:1}.axis{stroke:#66758a;stroke-width:1}</style>
+<text x="38" y="34" class="title">Optimized native executable comparison</text>
+<text x="38" y="55" class="sub">Fresh-process Fibonacci(28). One warm-up and seven measured runs per executable. Logarithmic axis.</text>
+<line x1="220.0" y1="75" x2="220.0" y2="285" class="grid"/>
+<text x="220.0" y="307" text-anchor="middle" class="small">1 ms</text>
+<line x1="433.7" y1="75" x2="433.7" y2="285" class="grid"/>
+<text x="433.7" y="307" text-anchor="middle" class="small">2 ms</text>
+<line x1="558.8" y1="75" x2="558.8" y2="285" class="grid"/>
+<text x="558.8" y="307" text-anchor="middle" class="small">3 ms</text>
+<line x1="716.3" y1="75" x2="716.3" y2="285" class="grid"/>
+<text x="716.3" y="307" text-anchor="middle" class="small">5 ms</text>
+<line x1="930.0" y1="75" x2="930.0" y2="285" class="grid"/>
+<text x="930.0" y="307" text-anchor="middle" class="small">10 ms</text>
+<text x="205" y="102" text-anchor="end" class="small">O Language</text>
+<line x1="333.1" y1="98" x2="532.2" y2="98" stroke="#0f766e" stroke-width="5"/>
+<line x1="333.1" y1="93" x2="333.1" y2="103" stroke="#0f766e"/>
+<line x1="532.2" y1="93" x2="532.2" y2="103" stroke="#0f766e"/>
+<circle cx="390.4" cy="98" r="5" fill="#0f766e"/>
+<text x="205" y="139" text-anchor="end" class="small">Rust</text>
+<line x1="606.4" y1="135" x2="695.7" y2="135" stroke="#64748b" stroke-width="5"/>
+<line x1="606.4" y1="130" x2="606.4" y2="140" stroke="#64748b"/>
+<line x1="695.7" y1="130" x2="695.7" y2="140" stroke="#64748b"/>
+<circle cx="610.7" cy="135" r="5" fill="#64748b"/>
+<text x="205" y="176" text-anchor="end" class="small">C</text>
+<line x1="603.1" y1="172" x2="848.6" y2="172" stroke="#64748b" stroke-width="5"/>
+<line x1="603.1" y1="167" x2="603.1" y2="177" stroke="#64748b"/>
+<line x1="848.6" y1="167" x2="848.6" y2="177" stroke="#64748b"/>
+<circle cx="704.5" cy="172" r="5" fill="#64748b"/>
+<text x="205" y="213" text-anchor="end" class="small">C++</text>
+<line x1="596.6" y1="209" x2="834.7" y2="209" stroke="#64748b" stroke-width="5"/>
+<line x1="596.6" y1="204" x2="596.6" y2="214" stroke="#64748b"/>
+<line x1="834.7" y1="204" x2="834.7" y2="214" stroke="#64748b"/>
+<circle cx="732.4" cy="209" r="5" fill="#64748b"/>
+<text x="205" y="250" text-anchor="end" class="small">Go</text>
+<line x1="795.1" y1="246" x2="871.7" y2="246" stroke="#64748b" stroke-width="5"/>
+<line x1="795.1" y1="241" x2="795.1" y2="251" stroke="#64748b"/>
+<line x1="871.7" y1="241" x2="871.7" y2="251" stroke="#64748b"/>
+<circle cx="806.8" cy="246" r="5" fill="#64748b"/>
+<line x1="220" y1="285" x2="930" y2="285" class="axis"/>
+<circle cx="280" cy="330" r="5" fill="#0f766e"/><text x="290" y="334" class="small">O Language executable</text>
+<circle cx="500" cy="330" r="5" fill="#64748b"/><text x="510" y="334" class="small">Other optimized executables</text>
+</svg>
