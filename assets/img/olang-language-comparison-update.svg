@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650">
+<rect width="100%" height="100%" fill="#fff"/>
+<style>text{font-family:Inter,Arial,sans-serif;fill:#172033}.title{font-size:22px;font-weight:700}.sub{font-size:13px;fill:#526176}.label{font-size:13px}.small{font-size:11px}.grid{stroke:#d9e1ea;stroke-width:1}</style>
+<text x="45" y="36" class="title">Fresh-process Fibonacci(28) comparison</text>
+<text x="45" y="58" class="sub">Updated medians and ranges, seven runs per language after one warm-up. Compilation excluded. Log scale.</text>
+<line x1="180.0" y1="80" x2="180.0" y2="560" class="grid"/>
+<text x="180.0" y="582" text-anchor="middle" class="small">1 ms</text>
+<line x1="292.1" y1="80" x2="292.1" y2="560" class="grid"/>
+<text x="292.1" y="582" text-anchor="middle" class="small">3 ms</text>
+<line x1="415.0" y1="80" x2="415.0" y2="560" class="grid"/>
+<text x="415.0" y="582" text-anchor="middle" class="small">10 ms</text>
+<line x1="527.1" y1="80" x2="527.1" y2="560" class="grid"/>
+<text x="527.1" y="582" text-anchor="middle" class="small">30 ms</text>
+<line x1="650.0" y1="80" x2="650.0" y2="560" class="grid"/>
+<text x="650.0" y="582" text-anchor="middle" class="small">100 ms</text>
+<line x1="762.1" y1="80" x2="762.1" y2="560" class="grid"/>
+<text x="762.1" y="582" text-anchor="middle" class="small">300 ms</text>
+<line x1="885.0" y1="80" x2="885.0" y2="560" class="grid"/>
+<text x="885.0" y="582" text-anchor="middle" class="small">1000 ms</text>
+<text x="166" y="102" text-anchor="end" class="label" font-weight="400">C</text>
+<line x1="302.1" y1="98" x2="306.8" y2="98" stroke="#64748b" stroke-width="3"/>
+<line x1="302.1" y1="93" x2="302.1" y2="103" stroke="#64748b"/>
+<line x1="306.8" y1="93" x2="306.8" y2="103" stroke="#64748b"/>
+<circle cx="302.1" cy="98" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="314.8" y="102" class="small">3.309 ms</text>
+<text x="166" y="136" text-anchor="end" class="label" font-weight="400">Rust</text>
+<line x1="301.4" y1="132" x2="349.2" y2="132" stroke="#64748b" stroke-width="3"/>
+<line x1="301.4" y1="127" x2="301.4" y2="137" stroke="#64748b"/>
+<line x1="349.2" y1="127" x2="349.2" y2="137" stroke="#64748b"/>
+<circle cx="316.6" cy="132" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="357.2" y="136" class="small">3.813 ms</text>
+<text x="166" y="170" text-anchor="end" class="label" font-weight="400">Go</text>
+<line x1="365.9" y1="166" x2="398.7" y2="166" stroke="#64748b" stroke-width="3"/>
+<line x1="365.9" y1="161" x2="365.9" y2="171" stroke="#64748b"/>
+<line x1="398.7" y1="161" x2="398.7" y2="171" stroke="#64748b"/>
+<circle cx="382.1" cy="166" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="406.7" y="170" class="small">7.247 ms</text>
+<text x="166" y="204" text-anchor="end" class="label" font-weight="400">C++</text>
+<line x1="344.7" y1="200" x2="451.2" y2="200" stroke="#64748b" stroke-width="3"/>
+<line x1="344.7" y1="195" x2="344.7" y2="205" stroke="#64748b"/>
+<line x1="451.2" y1="195" x2="451.2" y2="205" stroke="#64748b"/>
+<circle cx="396.4" cy="200" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="459.2" y="204" class="small">8.334 ms</text>
+<text x="166" y="238" text-anchor="end" class="label" font-weight="400">Lua</text>
+<line x1="475.7" y1="234" x2="517.9" y2="234" stroke="#64748b" stroke-width="3"/>
+<line x1="475.7" y1="229" x2="475.7" y2="239" stroke="#64748b"/>
+<line x1="517.9" y1="229" x2="517.9" y2="239" stroke="#64748b"/>
+<circle cx="499.1" cy="234" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="525.9" y="238" class="small">22.789 ms</text>
+<text x="166" y="272" text-anchor="end" class="label" font-weight="400">C# on Mono</text>
+<line x1="502.4" y1="268" x2="534.8" y2="268" stroke="#64748b" stroke-width="3"/>
+<line x1="502.4" y1="263" x2="502.4" y2="273" stroke="#64748b"/>
+<line x1="534.8" y1="263" x2="534.8" y2="273" stroke="#64748b"/>
+<circle cx="512.7" cy="268" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="542.8" y="272" class="small">26.040 ms</text>
+<text x="166" y="306" text-anchor="end" class="label" font-weight="700">O Language</text>
+<line x1="513.2" y1="302" x2="556.5" y2="302" stroke="#0f766e" stroke-width="3"/>
+<line x1="513.2" y1="297" x2="513.2" y2="307" stroke="#0f766e"/>
+<line x1="556.5" y1="297" x2="556.5" y2="307" stroke="#0f766e"/>
+<circle cx="523.7" cy="302" r="5.5" fill="#0f766e" stroke="#fff" stroke-width="1.3"/>
+<text x="564.5" y="306" class="small">29.020 ms</text>
+<text x="166" y="340" text-anchor="end" class="label" font-weight="400">Java</text>
+<line x1="545.9" y1="336" x2="573.0" y2="336" stroke="#64748b" stroke-width="3"/>
+<line x1="545.9" y1="331" x2="545.9" y2="341" stroke="#64748b"/>
+<line x1="573.0" y1="331" x2="573.0" y2="341" stroke="#64748b"/>
+<circle cx="553.1" cy="336" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="581.0" y="340" class="small">38.706 ms</text>
+<text x="166" y="374" text-anchor="end" class="label" font-weight="400">PHP</text>
+<line x1="559.4" y1="370" x2="575.8" y2="370" stroke="#64748b" stroke-width="3"/>
+<line x1="559.4" y1="365" x2="559.4" y2="375" stroke="#64748b"/>
+<line x1="575.8" y1="365" x2="575.8" y2="375" stroke="#64748b"/>
+<circle cx="560.5" cy="370" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="583.8" y="374" class="small">41.608 ms</text>
+<text x="166" y="408" text-anchor="end" class="label" font-weight="400">Python</text>
+<line x1="552.6" y1="404" x2="574.9" y2="404" stroke="#64748b" stroke-width="3"/>
+<line x1="552.6" y1="399" x2="552.6" y2="409" stroke="#64748b"/>
+<line x1="574.9" y1="399" x2="574.9" y2="409" stroke="#64748b"/>
+<circle cx="563.2" cy="404" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="582.9" y="408" class="small">42.707 ms</text>
+<text x="166" y="442" text-anchor="end" class="label" font-weight="400">Node.js</text>
+<line x1="581.4" y1="438" x2="601.1" y2="438" stroke="#64748b" stroke-width="3"/>
+<line x1="581.4" y1="433" x2="581.4" y2="443" stroke="#64748b"/>
+<line x1="601.1" y1="433" x2="601.1" y2="443" stroke="#64748b"/>
+<circle cx="584.6" cy="438" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="609.1" y="442" class="small">52.689 ms</text>
+<text x="166" y="476" text-anchor="end" class="label" font-weight="400">Ruby</text>
+<line x1="596.8" y1="472" x2="621.8" y2="472" stroke="#64748b" stroke-width="3"/>
+<line x1="596.8" y1="467" x2="596.8" y2="477" stroke="#64748b"/>
+<line x1="621.8" y1="467" x2="621.8" y2="477" stroke="#64748b"/>
+<circle cx="601.5" cy="472" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="629.8" y="476" class="small">62.197 ms</text>
+<text x="166" y="510" text-anchor="end" class="label" font-weight="400">Perl</text>
+<line x1="642.6" y1="506" x2="651.3" y2="506" stroke="#64748b" stroke-width="3"/>
+<line x1="642.6" y1="501" x2="642.6" y2="511" stroke="#64748b"/>
+<line x1="651.3" y1="501" x2="651.3" y2="511" stroke="#64748b"/>
+<circle cx="647.4" cy="506" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="659.3" y="510" class="small">97.467 ms</text>
+<text x="166" y="544" text-anchor="end" class="label" font-weight="400">R</text>
+<line x1="769.6" y1="540" x2="777.0" y2="540" stroke="#64748b" stroke-width="3"/>
+<line x1="769.6" y1="535" x2="769.6" y2="545" stroke="#64748b"/>
+<line x1="777.0" y1="535" x2="777.0" y2="545" stroke="#64748b"/>
+<circle cx="774.0" cy="540" r="5.5" fill="#64748b" stroke="#fff" stroke-width="1.3"/>
+<text x="785.0" y="544" class="small">336.999 ms</text>
+</svg>
