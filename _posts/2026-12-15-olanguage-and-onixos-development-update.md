@@ -71,7 +71,36 @@ The measured executable identifies itself as `4.8-195-g302113b-dirty` and was la
 
 ## New O Language features
 
-### Typed values and structs
+### Newly added and improved features
+
+- Typed Structs & Fields
+- Nominal Type Checking
+- Nested Struct Fields
+- Typed Function Parameters & Return Types
+- Struct Copy Semantics
+- Exception Recovery (`recover`)
+
+### Current language features
+
+- Custom Types & Variant Types
+- Generic Functions & Generic Types
+- Union & Nullable Types
+- Pattern Matching
+- Scope, Invariant & Contract
+- Exception Handling (`begin`, `except`, `recover`, `final`)
+- Dynamic Evaluation (`eval`)
+- Vector, Pointer, Handle, Buffer & View
+- Task, Channel, Atomic & Signal
+- Asynchronous Programming
+- Compile-Time Evaluation (`comptime`)
+- Constants (`const`)
+- Reactive Monitoring (`watch`)
+- Module & Package System
+- Global Package Management & Autoload
+
+### Examples and implementation details
+
+#### Typed values and structs
 
 O Language keeps dynamic bindings through `def`, while explicit annotations check values at assignment, parameter, and return boundaries. Named structs add a stronger value model: fields have declared types, nested fields are checked recursively, and struct names are nominal. Two structs with identical fields are still distinct types.
 
@@ -155,7 +184,7 @@ error 7: offline
 no value
 ```
 
-### Scope, contracts, and recovery
+#### Scope, contracts, and recovery
 
 Scopes can expose typed members and invariants. Invariants are checked when a scope is created and after member updates or method calls. Function contracts add preconditions and postconditions around a call.
 
@@ -220,7 +249,7 @@ eval source
 
 The Interpreter and VM evaluate runtime-provided source. The Native Compiler accepts only source it can resolve statically.
 
-### Runtime and systems programming
+#### Runtime and systems programming
 
 O Language has managed `buffer` and `view` values for byte-oriented work. A view is a bounds-checked, zero-copy window over its backing buffer. Typed pointers provide controlled memory access, while vectors add fixed-lane arithmetic and reductions. The Interpreter and VM use scalar lane execution, while native builds use the host C compiler's vector representation where supported.
 
@@ -280,7 +309,7 @@ Expected output: `13`.
 
 The `signal` expression stores a named signal value from hexadecimal bytes. For example, `signal interrupt "0f"` creates a signal value named `interrupt` containing the byte `0x0f`. It is a runtime value; it should not be read as an operating-system signal handler declaration.
 
-### Compile-time values and reactive monitoring
+#### Compile-time values and reactive monitoring
 
 `const` prevents reassignment. `comptime` evaluates supported expressions before runtime, including target checks and layout assertions. The allowed compile-time function subset is pure, so code that reads runtime state or performs side effects cannot be used there.
 
@@ -313,7 +342,7 @@ temperature = 21
 
 Expected output: `doubled: 40 -> 42`.
 
-### Modules, packages, and project entrypoints
+#### Modules, packages, and project entrypoints
 
 Literal `load` paths are resolved relative to the source file and evaluated once in a source graph. The project manifest, `olang.json`, declares the main file, optional entry function, scripts, and dependencies. Packages live under `lib/<name>/`; `lib/loader.olm` is the generated package loader.
 
@@ -325,7 +354,7 @@ olang dump-autoload
 
 The first two commands manage declared package checkouts. `dump-autoload` regenerates the local loader without network access. Existing `library.olp` projects remain supported. The web starter and OLF tooling have also moved toward manifest entrypoints, so a project can name its main file and entry function instead of depending on a fixed `main.ola` convention.
 
-### Web and database support
+#### Web and database support
 
 Recent O Language source changes add native HTTP server routing and broaden route handling across the Native Compiler and VM. The HTTP server can bind to explicit IPv4 or IPv6 addresses, route requests by method, and return strings or handler results. Native support includes static routes, multipart upload routes, and request data such as query parameters, headers, path parameters, and URL-encoded forms.
 
