@@ -64,7 +64,7 @@ main .content {
 .accessibility-toggle,
 #site-utility-controls #back-to-top {
   border-radius: 50%;
-  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
   font-size: 1.1rem;
 }
 
@@ -208,7 +208,7 @@ main .content {
   border: 1px solid var(--main-border-color);
   border-radius: 0.75rem;
   background: var(--card-bg);
-  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 20%);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
 }
 
 .accessibility-panel[hidden] {
