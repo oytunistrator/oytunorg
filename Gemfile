@@ -7,7 +7,7 @@ source "https://rubygems.org"
 #
 # This will help ensure the proper Jekyll version is running.
 # Happy Jekylling!
-gem "jekyll", "~> 4.3.2"
+gem "jekyll", "~> 4.4.1"
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 gem "minima", "~> 2.5"
 # If you want to use GitHub Pages, remove the "gem "jekyll"" above and
@@ -15,7 +15,7 @@ gem "minima", "~> 2.5"
 # gem "github-pages", group: :jekyll_plugins
 # If you have any plugins, put them here!
 group :jekyll_plugins do
-  gem "jekyll-feed", "~> 0.12"
+  gem "jekyll-feed", "~> 0.17"
 end
 
 # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
@@ -32,10 +32,11 @@ gem "wdm", "~> 0.1.1", :platforms => [:mingw, :x64_mingw, :mswin]
 # do not have a Java counterpart.
 gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 
-gem "jekyll-admin"
-gem "jekyll-theme-chirpy"
+gem "jekyll-admin", "~> 0.12"
+gem "jekyll-theme-chirpy", "~> 7.6"
 gem 'jekyll-redirect-from'
 gem 'csv'
-gem 'sass-embedded'
-gem "rackup"
-gem "sinatra", ">= 3", "< 4"
+gem "jekyll-sass-converter", "~> 3.1"
+gem "sass-embedded", "~> 1.75"
+gem "rackup", "~> 2.3"
+gem "sinatra", "~> 4.2"
