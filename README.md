@@ -16,6 +16,28 @@ In this repository, you'll find:
 
 ## Contributing
 
+For a local Ruby installation, configure Bundler to install dependencies inside
+the project before running `bundle install`:
+
+```sh
+bundle config set --local path vendor/bundle
+bundle install
+```
+
+This avoids writing to system gem directories. Bundler keeps this machine's
+settings in `.bundle/config`, which is excluded from Git.
+
+If Bundler tries to install the version recorded in `Gemfile.lock` and cannot
+write to the system gem directory, use the Bundler already installed locally:
+
+```sh
+BUNDLE_VERSION=system bundle config set --local version system
+bundle install
+```
+
+The dependency versions remain defined by `Gemfile.lock`. GitHub Pages continues
+to use the locked Bundler version through `ruby/setup-ruby`.
+
 We welcome contributions from the community! If you have an idea for an article or would like to suggest improvements, feel free to open an issue or submit a pull request. Let's collaborate and continue building a platform for knowledge sharing and exploration.
 
 ## Connect with Us
