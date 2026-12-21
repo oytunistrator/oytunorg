@@ -201,7 +201,8 @@ main .content {
   position: absolute;
   right: 0;
   bottom: calc(100% + 0.75rem);
-  width: min(21rem, calc(100vw - 2rem));
+  width: 21rem;
+  max-width: calc(100vw - 2rem);
   max-height: min(70vh, 32rem);
   overflow-y: auto;
   padding: 1rem;
