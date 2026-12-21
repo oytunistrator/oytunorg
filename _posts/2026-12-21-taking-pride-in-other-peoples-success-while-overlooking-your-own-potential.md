@@ -1,5 +1,5 @@
 ---
-title: "The Work We Overlook While Praising Other People's Success"
+title: "Taking Pride in Other People's Success While Overlooking Your Own Potential"
 layout: post
 categories: [Life, Development]
 tags: [life, startups, work, potential]
@@ -9,7 +9,7 @@ toc: true
 
 I have started and closed so many startups that I have lost count. Making money and living in luxury have never mattered much to me. Over the years, I have worked at many companies and served as CEO of several without making those roles public. I have often been involved as an investor and, at other times, helped bring investors and businesses together.
 
-What still surprises me is how easily people boast about the success of other people while failing to notice the potential around them, or in themselves. They can praise wealthy founders, political connections, and inherited fortunes. Yet they may overlook someone nearby who has spent years building, failing, learning, and trying again. I know this because much of my own work happened quietly.
+What I find difficult to understand is how some people take pride in other people's success while remaining unaware of their own potential. They talk about what others have achieved, but never seem to ask what they could build themselves. My own experience has taught me how much can come from starting something, failing, and trying again. That is why I find it frustrating to see people dismiss their own abilities while taking pride in achievements they had no part in.
 
 ## Startups without a safety net
 
@@ -23,19 +23,19 @@ I was often working a job while monitoring the company's performance remotely an
 
 There is nothing wrong with choosing family life or taking a holiday. What hurt was being treated as lesser because our life looked different. We were not the grandchildren of CEOs, and we had not inherited millions from our grandparents. We did not inherit an easy start. We kept working with what we had, even when other people dismissed the choice.
 
-## Work that continues after you leave
+## What years of building made possible
 
 For years, we continued producing projects and looking for investors while dealing with Turkey's political problems. While everyone was looking for funding, one or two of our projects gained traction with companies in our business circles. Those companies bought the projects, took over the work, and developed them further. After that, I felt as if I had stepped away from software, even though some of the things we built continued to operate.
 
-While others always wanted more, I spent twenty years being content with less and building work that would last. The projects I have developed or supported over that time are too many to count. I have also accumulated savings and investments through that work. I owe the financial stability that has helped me withstand the country's crisis to those years of working on projects day and night. That is not a claim that every project succeeded. It is the result of a lot of work, including work that people outside our small circle never saw.
+While others always wanted more, I spent twenty years being content with less and building work that would last. The projects I have developed or supported over that time are too many to count. I have also accumulated savings and investments through that work. I owe the financial stability that has helped me withstand the country's crisis to those years of working on projects day and night. That is not a claim that every project succeeded. That stability came from years of developing projects, making use of opportunities, and learning to be content with less.
 
-After all those years, I feel mentally exhausted. Even after improving my financial situation, my attempts to take a holiday in Turkey repeatedly ran into restrictions based on whether I was a man or a woman. Money alone does not make a person feel free or at ease.
+After all those years, I feel mentally exhausted. Even after improving my financial situation, my attempts to take a holiday in Turkey repeatedly ran into gender-based discrimination. Money alone does not make a person feel free or at ease.
 
 ## Deciding what deserves my time
 
 I now make my living by providing consulting and support to a number of companies. I have stopped supporting projects that I see no future in, projects with no real substance, and copies of other people's projects. I grew tired of disrespectful people constantly making worthless criticisms and selling empty promises. I also grew tired of sharing spaces with people who never did any work themselves, created nothing, and kept passing their responsibilities to others. That is why I distanced myself from those circles and groups.
 
-I decided to shape my life on my own terms. I do not need to be seen by everyone, and I do not need a rich, luxurious, showy life. I would rather have a comfortable and peaceful one. People around me have often pressured me to care more about money, but I prefer sitting in my room and building projects. I now spend some of my time playing games from my existing game libraries, work on OnixOS and O Language, and keep a small homelab running.
+I decided to shape my life on my own terms. I do not need to be seen by everyone, and I do not need a rich, luxurious, showy life. I would rather have a comfortable and peaceful one. People around me have often pressured me to care more about money, but I prefer sitting in my room and building projects. I now spend some of my time playing games I already own, developing OnixOS and O Language, and maintaining my small homelab.
 
 ## The development behind those project names
 
@@ -53,7 +53,7 @@ I also created [Gürültü Dedektifi](https://gurultudedektifi.com/) to collect 
 
 ## Peace matters more than status
 
-I have no interest in treating somebody else's achievements as my own. I have built and supported a great deal, but I do not need to turn that into a competition or a performance. The point is not to be noticed or to live in luxury. The point is to have a life that feels comfortable and peaceful.
+Taking pride in other people's success can become a substitute for recognizing your own potential and deciding what to do with it. I would rather put my energy into the work and life I choose for myself. After everything I have developed and supported, being noticed and living in luxury hold little appeal for me. I want a comfortable, peaceful life.
 
 Getting up before dawn, going to work, coming home in the evening, and still struggling to reach the end of the month is not my idea of living. The possibility of being laid off makes dependence on a bad workplace feel even more fragile. Depending on a bad employer and putting up with that situation offers only temporary security. I cannot call it happiness. A bad job or a bad relationship does not have to be permanent either.
 
