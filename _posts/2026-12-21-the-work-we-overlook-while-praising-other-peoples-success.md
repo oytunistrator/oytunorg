@@ -7,49 +7,71 @@ comments: true
 toc: true
 ---
 
-I have started and closed so many startups that I have lost count. Money and a luxurious life have never been the main reason I kept building things. I have spent years working at different companies, sometimes taking on CEO responsibilities quietly, sometimes investing, and sometimes helping connect projects with investors. The work has mattered more to me than the status attached to it.
+I have started and closed so many startups that I have lost count. Making money and living in luxury have never mattered much to me. Over the years, I have worked at many companies and served as CEO of several without making those roles public. I have often been involved as an investor and, at other times, helped bring investors and businesses together.
 
-Still, it is strange to watch people celebrate the success of someone else while overlooking the people and potential around them. They can talk at length about a famous founder, a wealthy family, or a person with the right connections. Meanwhile, the people in the room may have spent years building, failing, learning, and starting again. Their work is easy to miss when it does not come with a familiar name or an impressive title.
+What still surprises me is how easily people boast about the success of other people while failing to notice the potential around them, or in themselves. They can praise wealthy founders, political connections, and inherited fortunes. Yet they may overlook someone nearby who has spent years building, failing, learning, and trying again. I know this because much of my own work happened quietly.
 
-## Starting without a safety net
+## Startups without a safety net
 
-My first company began in a crowded metropolitan area where foreign visitors were common and wealthy business and political figures were busy in textiles. We started with a small project. People connected to politicians took our project ideas, and the experience ended in a serious loss. We had to close the startup.
+I started my first company in a busy part of a major city with a large foreign presence. At the time, wealthy businesspeople and businesspeople with political connections were flocking to the textile industry. We started a small venture there. It ended badly when people connected to politicians stole our projects. The resulting losses were serious enough that we had to close the startup.
 
-After working for a while and building up savings and investments, I opened an agency in the heart of the city. It lasted a year or two. We did not close because we had no money. We closed because the business was not bringing in enough work, while taxes and other costs kept coming. Paying for a business that was not earning enough made no sense.
+After a long period of working, saving, and investing, I opened an agency in the heart of the city. It lasted a year or two before we closed it because of the tax burden. We had money, but we were paying taxes even when we had no business coming in. Continuing to pay simply to keep the company open made no sense to us.
 
-Later, a few friends and I made a game. It sold very few copies in its first year. We continued anyway. Eventually, we moved the company abroad with an investor from outside the country. Over the next five to ten years, the company brought us a meaningful return, although there were periods when we were close to the bottom.
+Some friends and I later made a game. It sold very few copies in its first year. We did not give up. With an investor from abroad, we moved the company overseas. Over the next five to ten years, it brought us a good return, though there were times when we hit rock bottom.
 
-Through those years, I often worked a job while following the company's situation from a distance and looking for new opportunities. We also worked remotely with other companies on several games. When the company hit another low after the pandemic, we tried to turn that moment into a chance to build two or three alternative projects. I kept working at my job, working on those projects, and trying to find solutions at home. We worked through summer and winter while people around us got married, started families, and went on holiday.
+I was often working a job while monitoring the company's performance remotely and pursuing new business opportunities. We collaborated remotely with other companies on several games too. After the pandemic, when the company hit another low, we tried to use the moment to build two or three alternative projects. Alongside my job and those projects, I kept developing solutions at home. We worked in summer and winter while people around us got married, had children, and went on holidays.
 
-That was their choice, and there is nothing wrong with it. But our choice was treated as if it made us lesser. We were not the grandchildren of CEOs or heirs to a millionaire's fortune. We were trying to make something with what we had, and the people who looked at us from the outside did not always understand that.
+There is nothing wrong with choosing family life or taking a holiday. What hurt was being treated as lesser because our life looked different. We were not the grandchildren of CEOs, and we had not inherited millions from our grandparents. We did not inherit an easy start. We kept working with what we had, even when other people dismissed the choice.
 
-## The value of work that does not look impressive
+## Work that continues after you leave
 
-For a long time, we kept making projects and looking for investors while dealing with the political problems and uncertainty around us in Turkey. Some of our projects caught the attention of nearby companies. A couple of those companies bought projects from us and took over the work, carrying them further than we had been able to.
+For years, we continued producing projects and looking for investors while dealing with Turkey's political problems. While everyone was looking for funding, one or two of our projects gained traction with companies in our business circles. Those companies bought the projects, took over the work, and developed them further. After that, I felt as if I had stepped away from software, even though some of the things we built continued to operate.
 
-After selling those projects, I felt as though I had stepped away from software. I had spent around twenty years accepting less, using opportunities when they appeared, and trying to build solid things. Some of that work is still running somewhere, even if I am no longer the person maintaining it. That is a quieter kind of result than owning a famous company or showing off a large lifestyle, but it is still real work.
+While others always wanted more, I spent twenty years being content with less and building work that would last. The projects I have developed or supported over that time are too many to count. I have also accumulated savings and investments through that work. I owe the financial stability that has helped me withstand the country's crisis to those years of working on projects day and night. That is not a claim that every project succeeded. It is the result of a lot of work, including work that people outside our small circle never saw.
 
-People often speak as if a successful outcome proves that the person had advantages all along. They may assume that there was inherited wealth, a powerful family, or a smooth path. My experience was different. It included failed businesses, projects that were taken from us, low sales, financial pressure, and years of keeping several kinds of work going at once.
+After all those years, I feel mentally exhausted. Even after improving my financial situation, my attempts to take a holiday in Turkey repeatedly ran into restrictions based on whether I was a man or a woman. Money alone does not make a person feel free or at ease.
 
-I am not saying that persistence guarantees success. It does not. Many efforts fail, and some projects only become valuable after someone else takes them forward. But when people only admire distant success, they can miss the ability right beside them. They can also miss their own ability, because they have learned to measure potential through other people's status.
+## Deciding what deserves my time
 
-## Choosing the work that still matters to me
+I now make my living by providing consulting and support to a number of companies. I have stopped supporting projects that I see no future in, projects with no real substance, and copies of other people's projects. I grew tired of disrespectful people constantly making worthless criticisms and selling empty promises. I also grew tired of sharing spaces with people who never did any work themselves, created nothing, and kept passing their responsibilities to others. That is why I distanced myself from those circles and groups.
 
-After many years of doing more with less, I feel mentally tired. I have tried to improve my financial situation and take holidays, but I have also run into barriers connected to gender discrimination in Turkey. Even when the money is not the immediate problem, life does not always become as open as people assume it should.
+I decided to shape my life on my own terms. I do not need to be seen by everyone, and I do not need a rich, luxurious, showy life. I would rather have a comfortable and peaceful one. People around me have often pressured me to care more about money, but I prefer sitting in my room and building projects. I now spend some of my time playing games from my existing game libraries, work on OnixOS and O Language, and keep a small homelab running.
 
-People around me still put pressure on me to care more about money and the lifestyle it can buy. I do not enjoy that arrangement enough to make it the center of my life. I would rather sit in my room and work on a project. These days, that means spending time with games in the libraries I have built up, continuing development on OnixOS, and keeping a small homelab running.
+## The development behind those project names
 
-I am also continuing work on [OnixOS](https://gitlab.com/onix-os/onix-build-system) and [O Language](https://gitlab.com/olanguage/olang). O Language work has covered its type system, runtime, project tooling, and the Interpreter, VM, and Native Compiler. OnixOS work spans the build system, profiles, and package integration, including work to make O Language projects usable within the distribution. These are long-running projects with unfinished parts, not claims that every profile or feature is complete. I have written up some of those changes in [a recent development update]({{ site.baseurl }}/p/olanguage-and-onixos-development-update/).
+The work on [O Language](https://gitlab.com/olanguage/olang) has included typed values, structs, generics, variants, pattern matching, contracts, and exception recovery. Runtime development has covered concurrency, asynchronous values, managed byte views, compile-time evaluation, and reactive watches. I have also worked on making behavior more consistent across the Interpreter, bytecode VM, and Native Compiler. These engines have different implementation boundaries, so sharing a language feature does not automatically mean every application behaves identically across them.
 
-I also created [Gürültü Dedektifi](https://gurultudedektifi.com/) because the noise around me, especially in my city, became difficult to live with. I collect reports about environmental noise there as a form of social responsibility. It is one more project built from a problem I have personally had to deal with.
+Project tooling has developed alongside the language. Projects can declare their entry point and dependencies in `olang.json`, with installed packages loaded through `lib/loader.olm`. Web tooling includes project loading and typed route scaffolding. Native development has also included HTTP routing and SQLite support. O Language Framework is another part of that work, connecting the language to web application development. The [December development update]({{ site.baseurl }}/p/olanguage-and-onixos-development-update/) contains the feature examples and implementation details.
 
-The crisis in the country has not affected my situation as badly as it might have because of the years when I kept producing projects day and night. That does not make the past easy, and it does not turn every closed startup into a triumph. It means that the work added up, often in ways that were not visible to people who were looking somewhere else.
+On [OnixOS](https://gitlab.com/onix-os/onix-build-system), the work reaches from the build system to installation profiles and desktop integration. The build system gained resolution of transitive dependencies between local package repositories. The O Language package was pinned to an upstream revision, `onix-meta` gained an `olang` dependency and a desktop launcher for `.ola` files, and OLF Deployment Manager moved to a project manifest and lock file with paths aligned to its packaged service.
 
-I have no interest in using someone else's success to make my own life look bigger. I also do not want to dismiss what I have built simply because it did not follow the usual path. Before praising a distant name or assuming that only wealthy people can make something lasting, it is worth looking at the work already happening nearby. The person doing it may have more potential than either they or the people around them have noticed.
+Installer work covered validation of locale, keyboard layout, timezone, and hostnames, repository signature requirements, and protection against choosing the live installation medium as the destination disk. Server profile changes included cloud-init support and corrections to the unattended installation profile path. Core, GNOME, KDE, XFCE, and Security profiles received defaults and package integration changes. QVM work included storage and supervisor input handling and an ARMv7 package target, while updater work improved reporting and cancellation.
+
+Other ongoing OnixOS projects include local inference through `onix-ai-core` and `onix-ai-gui`, isolated userspace sessions through `onixos-isolated-vm`, and package management through the updater. I described those projects in [an earlier OnixOS update]({{ site.baseurl }}/p/onixos-core-work-and-profile-update/). These are development and source changes with their own unfinished work. They do not establish that a newly built image or every installed-system scenario has been validated.
+
+I also created [Gürültü Dedektifi](https://gurultudedektifi.com/) to collect reports about environmental noise. The noise where I live has been difficult to deal with, so I wanted to do something useful about it as a social responsibility project.
+
+## Peace matters more than status
+
+I have no interest in treating somebody else's achievements as my own. I have built and supported a great deal, but I do not need to turn that into a competition or a performance. The point is not to be noticed or to live in luxury. The point is to have a life that feels comfortable and peaceful.
+
+Getting up before dawn, going to work, coming home in the evening, and still struggling to reach the end of the month is not my idea of living. The possibility of being laid off makes dependence on a bad workplace feel even more fragile. Depending on a bad employer and putting up with that situation offers only temporary security. I cannot call it happiness. A bad job or a bad relationship does not have to be permanent either.
+
+Life is not as long as we imagine. Try to enjoy each day. Keep your distance from people who make your life miserable, drag you into their own misery, and present it as a normal way to live.
+
+What matters in life is living in peace, rather than becoming rich. You cannot be happy somewhere you do not feel at peace.
 
 ## References
 
 - [OnixOS build system](https://gitlab.com/onix-os/onix-build-system)
 - [OnixOS profile sources](https://gitlab.com/onix-os/onixos-profiles)
 - [O Language repository](https://gitlab.com/olanguage/olang)
+- [O Language documentation](https://gitlab.com/olanguage/docs)
+- [O Language Framework](https://gitlab.com/olanguage/web/framework)
+- [OnixOS O Language package](https://gitlab.com/onix-os/onixos-packages/olang)
+- [OnixOS desktop metadata](https://gitlab.com/onix-os/onixos-packages/onix-meta)
+- [OLF Deployment Manager](https://gitlab.com/onix-os/onixos-packages/olf-deployment-manager)
+- [OnixOS local inference core](https://gitlab.com/onix-os/onixos-packages/onix-ai-core) and [desktop clients](https://gitlab.com/onix-os/onixos-packages/onix-ai-gui)
+- [OnixOS isolated userspace sessions](https://gitlab.com/onix-os/onixos-packages/onixos-isolated-vm)
+- [OnixOS updater](https://gitlab.com/onix-os/applications/onixupdater)
 - [Gürültü Dedektifi](https://gurultudedektifi.com/)
