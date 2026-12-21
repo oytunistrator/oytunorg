@@ -39,8 +39,17 @@ After many years of doing more with less, I feel mentally tired. I have tried to
 
 People around me still put pressure on me to care more about money and the lifestyle it can buy. I do not enjoy that arrangement enough to make it the center of my life. I would rather sit in my room and work on a project. These days, that means spending time with games in the libraries I have built up, continuing development on OnixOS, and keeping a small homelab running.
 
+I am also continuing work on [OnixOS](https://gitlab.com/onix-os/onix-build-system) and [O Language](https://gitlab.com/olanguage/olang). O Language work has covered its type system, runtime, project tooling, and the Interpreter, VM, and Native Compiler. OnixOS work spans the build system, profiles, and package integration, including work to make O Language projects usable within the distribution. These are long-running projects with unfinished parts, not claims that every profile or feature is complete. I have written up some of those changes in [a recent development update]({{ site.baseurl }}/p/olanguage-and-onixos-development-update/).
+
 I also created [Gürültü Dedektifi](https://gurultudedektifi.com/) because the noise around me, especially in my city, became difficult to live with. I collect reports about environmental noise there as a form of social responsibility. It is one more project built from a problem I have personally had to deal with.
 
 The crisis in the country has not affected my situation as badly as it might have because of the years when I kept producing projects day and night. That does not make the past easy, and it does not turn every closed startup into a triumph. It means that the work added up, often in ways that were not visible to people who were looking somewhere else.
 
 I have no interest in using someone else's success to make my own life look bigger. I also do not want to dismiss what I have built simply because it did not follow the usual path. Before praising a distant name or assuming that only wealthy people can make something lasting, it is worth looking at the work already happening nearby. The person doing it may have more potential than either they or the people around them have noticed.
+
+## References
+
+- [OnixOS build system](https://gitlab.com/onix-os/onix-build-system)
+- [OnixOS profile sources](https://gitlab.com/onix-os/onixos-profiles)
+- [O Language repository](https://gitlab.com/olanguage/olang)
+- [Gürültü Dedektifi](https://gurultudedektifi.com/)
