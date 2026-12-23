@@ -325,6 +325,33 @@ The same follow-up contains a native executable comparison and loopback API meas
 
 **Next for O Language:** keep improving engine consistency, finish live integration checks for the newer networking and database paths, and bring documentation into line with the latest implementation. The language, packaged compiler provenance, library consumers, framework examples, Starter books, and dataset need to describe compatible behavior. Broader representative workloads will also be more useful than relying on recursive Fibonacci alone.
 
+## The wider year: projects I developed and maintained
+
+OnixOS and O Language took much of my attention, but they were part of a wider year of development. Some projects were new, while others continued work started earlier. Looking back at them together helps explain where the time went and why infrastructure, programming languages, models, and useful public websites kept appearing beside one another.
+
+| Project or area | What it contributed to the year |
+| --- | --- |
+| **OnixOS** | The distribution, build infrastructure, package repositories, installers, profiles, desktop applications, and preparation for 2612-ELTS described above. |
+| **O Language** | Work on the language and its execution engines, libraries, framework, documentation, examples, editor support, and OnixOS packaging. |
+| **[Benimguzelulkem.com](https://benimguzelulkem.com)** | Continued development of another web project alongside the operating-system and language work. |
+| **[Oytun.org](https://oytun.org)** | Engineering articles and project records, plus navigation, accessibility, theme controls, and site-maintenance improvements. The site's own history includes corrections to floating controls, scrolling behavior, stylesheet compatibility, and benchmark presentation. |
+| **[O Language AI model](https://huggingface.co/oytunistrator/olang-language-model)** | A model project focused on O Language programming assistance, with documentation and code examples feeding the associated data work. Its intended tasks include explaining syntax and generating or debugging O Language programs. |
+| **[AquaLLM](https://huggingface.co/oytunistrator/AquaLLM)** | Continued work on an aquarium-focused model and dataset covering subjects such as aquarium setup, equipment, water conditions, and care questions. |
+| **[Şarküteri LLM](https://huggingface.co/oytunistrator/sarkuteri-llm)** | A Turkish food and delicatessen model project, published as a PEFT adapter for Qwen3-1.7B. It uses a separate base model and source-backed product material; the adapter is not a standalone set of base-model weights. |
+| **Datasets and data preparation** | The public [O Language dataset](https://huggingface.co/datasets/oytunistrator/olang-dataset), [AquaLLM dataset](https://huggingface.co/datasets/oytunistrator/AquaLLM-Dataset), and [Şarküteri dataset](https://huggingface.co/datasets/oytunistrator/sarkuterillm-dataset), alongside other data preparation and model experiments. |
+| **llama.cpp patches and loading work** | Patches and experiments around model loading, runtime compatibility, hardware handling, and large-data loading and preparation. I discussed the runtime side in [the earlier OnixOS AI research article]({{ site.baseurl }}/p/onixos-ai-research-llamacpp-ollama-and-cloud-ai/). |
+| **[NoiseApp / Gürültü Dedektifi](https://gitlab.com/odznames/noiseapp)** | Continued work on the noise-map and reporting application behind [gurultudedektifi.com](https://gurultudedektifi.com), also covered in [the October project update]({{ site.baseurl }}/p/week-work-play-onixos-olang-noiseapp-games/). |
+
+There was private work too: **CSAP (Cybersecurity Agent Platform)**, **Repoman**, and the CSAP-related **Nano SIEM model**. They belong in the year's account, although I am keeping their implementation details out of this public review. **Junior AI and Junior Dataset** were another part of that effort: a closed programming-focused model and its associated dataset.
+
+The public repository history also includes smaller maintenance and infrastructure contributions. [OpenXenManager for XCP-ng](https://github.com/oytunistrator/openxenmanager-xcpng) received work on the Python 3/XCP-ng branch and project cleanup. The [custom SpamAssassin rules](https://github.com/oytunistrator/spamassassin-custom-list) cover mail filtering, including Turkish-language heuristics. [Global-BlockList](https://gitlab.com/odznames/global-blocklist) continued to receive list and processing updates. These projects are less prominent than an operating-system release, but they are part of the same year's work.
+
+The model and dataset work deserves its own place in that record. Collecting material, retaining sources, preparing examples, and keeping those examples consistent with the software all take time. For Şarküteri LLM, the published card explicitly separates source-backed product information from what the adapter can explain. For O Language, changes to the compiler mean the examples and training material need attention too. Publishing an artifact is one stage; evaluating it against the intended task remains another.
+
+The public collection is available through [my Hugging Face profile](https://huggingface.co/oytunistrator), alongside the code on [GitHub](https://github.com/oytunistrator) and [GitLab](https://gitlab.com/oytunistrator). The earlier articles preserve more of the background to the model, data, and runtime experiments as they developed during the year.
+
+That is the wider context in which I am closing the year with OnixOS. The projects have different audiences and different levels of openness, but the purpose I brought to them was the same: build something that could be useful, learn from the work, and share what I could.
+
 ## Bringing this year to a close
 
 We started this path by building an OnixOS community, and we have reached a point where the accumulated work can be brought together for a release. I am working toward closing [the 2612-ELTS preparation item](https://gitlab.com/onix-os/onix-build-system/-/work_items/14) and [the release milestone](https://gitlab.com/onix-os/onix-build-system/-/milestones/1#tab-issues). As of December 24, the parent item is still open and the milestone is active. Several package items remain marked for testing, so closing the release needs the remaining acceptance evidence as well as the source changes.
